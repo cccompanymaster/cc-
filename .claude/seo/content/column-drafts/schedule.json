@@ -104,6 +104,14 @@
     "naver-gfa-ad",
     "pediatric-clinic-marketing"
    ]
+  },
+  {
+   "date": "2026-11-29",
+   "slugs": [
+    "threads-marketing",
+    "moving-company-marketing",
+    "tistory-adsense"
+   ]
   }
  ],
  "published": {
@@ -165,7 +173,10 @@
   "instagram-ad-start": "2026-11-27",
   "flower-shop-marketing": "2026-11-28",
   "naver-gfa-ad": "2026-11-28",
-  "pediatric-clinic-marketing": "2026-11-28"
+  "pediatric-clinic-marketing": "2026-11-28",
+  "threads-marketing": "2026-11-29",
+  "moving-company-marketing": "2026-11-29",
+  "tistory-adsense": "2026-11-29"
  },
  "rewrite_batches": [
   {
