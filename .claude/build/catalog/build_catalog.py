@@ -44,6 +44,8 @@ def load_catalog():
             assert opt_re.match(o['key']) and o['key'] not in okeys, (p['key'], o['key'])
             okeys.add(o['key'])
             assert isinstance(o['price'], int) and 100 <= o['price'] <= cat['maxOrderAmount'], (p['key'], o)
+            if 'supply' in o:   # 부가세 별도로 표시하는 상품: price(결제가) = supply(공급가) + 부가세 10%
+                assert isinstance(o['supply'], int) and o['price'] == o['supply'] + round(o['supply'] / 10), (p['key'], o['key'], '공급가·결제가 불일치')
             mq = o.get('minQty', 1)
             assert isinstance(mq, int) and 1 <= mq <= p['maxQty'], (p['key'], o['key'])
         ekeys = set()
@@ -76,6 +78,7 @@ def client_catalog(cat):
             'kmong': p['kmong'],
             'options': [{k: o[k] for k in ('key', 'label', 'price', 'summary', 'detail', 'days', 'revisions')}
                         | {'minQty': o.get('minQty', 1), 'svc': o.get('svc', p['svc'])}
+                        | ({'supply': o['supply']} if 'supply' in o else {})
                         for o in p['options']],
             'extras': [{k: e[k] for k in ('key', 'label', 'detail', 'price')} for e in p.get('extras', [])],
         }
@@ -112,11 +115,19 @@ def option_name(p, o):
 def tier_line(p, o):
     name = option_name(p, o)
     svc = o.get('svc', p['svc'])
+    if 'supply' in o:   # 부가세 별도 표시: 공급가 + VAT, 실제 결제가는 설명 줄에
+        price = f'{o["supply"]:,}<small>원 + VAT</small>'
+        summary = f'{o["summary"]} · 부가세 포함 {o["price"]:,}원'
+    else:
+        price = f'{o["price"]:,}<small>원</small>'
+        summary = o['summary']
     return (f'<div class="st-tier"><div class="st-tier-info"><b>{html.escape(o["label"])}</b>'
-            f'<span>{html.escape(o["summary"])}</span></div><div class="st-tier-buy">'
-            f'<span class="st-tier-price">{o["price"]:,}<small>원</small></span>'
+            f'<span>{html.escape(summary)}</span></div><div class="st-tier-buy">'
+            f'<span class="st-tier-price">{price}</span>'
             f'<button type="button" class="sc-buy" data-svc="{svc}" data-opt="{html.escape(o["label"])}" '
-            f'data-name="{html.escape(name)}" data-amount="{o["price"]}" data-pay="{p["key"]}:{o["key"]}">주문하기</button>'
+            f'data-name="{html.escape(name)}" data-amount="{o["price"]}"'
+            + (f' data-supply="{o["supply"]}"' if 'supply' in o else '')
+            + f' data-pay="{p["key"]}:{o["key"]}">주문하기</button>'
             f'</div></div>')
 
 
@@ -211,18 +222,21 @@ def build_jsonld(cat, src):
 
 # ── 4) 상단 메뉴 시작 가격 ────────────────────────────────────────────────
 def menu_value(p, has_other_tiers):
-    lo = min(o['price'] for o in p['options'])
     tilde = '~' if (len(p['options']) > 1 or has_other_tiers) else ''
+    if all('supply' in o for o in p['options']):   # 부가세 별도 표시 상품
+        return f"{min(o['supply'] for o in p['options']):,}원+VAT{tilde}"
+    lo = min(o['price'] for o in p['options'])
     return f'{lo:,}원{tilde}'
 
 
 def build_menu(cat, src, other_tiers):
     for p in cat['products']:
         val = menu_value(p, other_tiers.get(p['card'], False))
-        pat = re.compile(r'(<a href="shop\.html#' + re.escape(p['card']) + r'">[^<]*<em>)([^<]*)(</em></a>)')
+        # 두 가지 메뉴 모양: <a …>이름 <em>가격</em></a> / <a …><span>이름</span><i></i><em>가격</em></a>(홈 서비스 목록)
+        pat = re.compile(r'(<a href="shop\.html#' + re.escape(p['card']) + r'">(?:[^<]*|<span>[^<]*</span><i></i>)<em>)([^<]*)(</em></a>)')
         def rep(m):
             cur = m.group(2)
-            if not (re.match(r'^[\d,]+원~?$', cur) or cur == '견적'):
+            if not (re.match(r'^[\d,]+원(\+VAT)?~?$', cur) or cur == '견적'):
                 return m.group(0)   # '상담' 같은 별도 항목은 건드리지 않음
             return m.group(1) + val + m.group(3)
         src = pat.sub(rep, src)

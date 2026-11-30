@@ -28,6 +28,9 @@ for aid, body in re.findall(r'<article class="st-(?:card|feature)[^"]*" id="(p-[
     prices = []
     for attrs in re.findall(r'<button type="button" class="sc-buy"([^>]*)>', body):
         a = dict(re.findall(r'data-([a-z]+)="([^"]*)"', attrs))
+        if 'supply' in a:   # 부가세 별도로 표시하는 상품(공급가 + VAT, 결제는 부가세 포함가)
+            prices.append((html.unescape(a['name']), f"{int(a['supply']):,}원+VAT(결제 {int(a['amount']):,}원)"))
+            continue
         prices.append((html.unescape(a['name']), f"{int(a['amount']):,}원{'~' if a.get('from') else ''}" if 'amount' in a else '견적 문의'))
     if prices: groups.append((h3, aid, prices))
 

@@ -280,7 +280,7 @@ const SHOP_CATALOG = {
     "options": {
       "single": {
         "label": "단일 상품",
-        "price": 199000,
+        "price": 163900,
         "minQty": 1
       }
     },

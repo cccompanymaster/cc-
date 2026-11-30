@@ -99,7 +99,8 @@ function render() {
   $('coUnit').textContent = `(${p.unit} 단위)`;
   $('coQtyHelp').textContent = max === 1 ? '1개만 주문할 수 있습니다.' : `${min}~${max}${p.unit}` + (min > 1 ? ` · 이 옵션은 ${min}${p.unit}부터` : '');
   $('coDetail').textContent = `${o.detail} · 작업일 ${o.days}일 · 수정 ${o.revisions}`;
-  const lines = [`<li><span>${esc(o.label)} ${won(o.price)} × ${qty}${esc(p.unit)}</span><span>${won(o.price * qty)}</span></li>`]
+  const unitTxt = o.supply ? `${won(o.supply)} + 부가세 ${won(o.price - o.supply)}` : won(o.price);   // 부가세 별도 표시 상품은 공급가 + 부가세로 풀어 보여 줌
+  const lines = [`<li><span>${esc(o.label)} ${unitTxt} × ${qty}${esc(p.unit)}</span><span>${won(o.price * qty)}</span></li>`]
     .concat(ex.map((e) => `<li><span>+ ${esc(e.label)}</span><span>${won(e.price)}</span></li>`));
   $('coLines').innerHTML = lines.join('');
   $('coTotal').textContent = won(total);
@@ -136,8 +137,10 @@ function openCheckout(pk, ok, from, qty) {
   cur = pk;
   opener = from || document.activeElement;
   $('checkout-title').textContent = p.name;
-  $('coSub').textContent = '크몽과 같은 가격 · VAT 포함 · 결제 후 작업 요청서로 키워드·자료를 받습니다';
-  sel.innerHTML = p.options.map((o) => `<option value="${esc(o.key)}">${esc(o.label)} — ${won(o.price)}</option>`).join('');
+  $('coSub').textContent = p.options.some((o) => o.supply)
+    ? '노아홈페이지와 같은 가격 · 부가세 별도 표시가에 부가세 10%를 더해 결제 · 결제 후 작업 요청서로 자료를 받습니다'
+    : '크몽과 같은 가격 · VAT 포함 · 결제 후 작업 요청서로 키워드·자료를 받습니다';
+  sel.innerHTML = p.options.map((o) => `<option value="${esc(o.key)}">${esc(o.label)} — ${o.supply ? `${won(o.supply)} + VAT (${won(o.price)})` : won(o.price)}</option>`).join('');
   sel.value = p.options.some((o) => o.key === ok) ? ok : p.options[0].key;
   extrasBox.innerHTML = p.extras.map((e) => `<label><input type="checkbox" value="${esc(e.key)}"><span>${esc(e.label)}<small>${esc(e.detail)}</small></span><em>+${won(e.price)}</em></label>`).join('');
   $('coExtrasWrap').hidden = !p.extras.length;

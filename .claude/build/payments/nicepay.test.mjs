@@ -163,7 +163,7 @@ test('견적 계산과 거부 규칙', () => {
   const { api } = makeEnv();
   assert.equal(api.computeQuote_('brand-run', 'premium', 2, ['skin', 'thumb']).amount, 499000 * 2 + 50000 + 10000);
   assert.equal(api.computeQuote_('blog-dist', 'standard', 10, ['fast']).amount, 110000 + 10000);
-  assert.equal(api.computeQuote_('homepage', 'single', 1, []).amount, 199000);
+  assert.equal(api.computeQuote_('homepage', 'single', 1, []).amount, 163900);   // 공급가 149,000 + 부가세 14,900 (노아홈페이지와 같은 가격, 2026-11-30)
   for (const [p, o, q, ex, why] of [
     ['nope', 'standard', 1, [], 'product'], ['brand-run', 'gold', 1, [], 'option'], ['brand-run', 'standard', 0, [], 'qty'],
     ['brand-run', 'standard', 13, [], 'qty'], ['brand-run', 'standard', 1.5, [], 'qty'], ['cafe', 'standard', 9, [], 'qty'],

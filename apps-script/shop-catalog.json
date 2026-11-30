@@ -114,9 +114,10 @@
     {
       "key": "homepage", "card": "p-homepage", "svc": "homepage",
       "name": "템플릿형 홈페이지 제작", "goods": "템플릿형 홈페이지",
+      "priceNote": "2026-11-30 노아홈페이지(noahhomepage.co.kr) 기본 패키지와 같은 149,000원(부가세 별도). supply=공급가, price=부가세 포함 결제가",
       "kmong": 772455, "unit": "개", "maxQty": 1,
       "options": [
-        {"key": "single", "label": "단일 상품", "price": 199000, "summary": "제작 일체(위 포함 항목 전체) · 시안 2개", "detail": "퀄리티형 홈페이지 · 시안 2개 · 상업적 이용 가능", "days": 7, "revisions": "5회"}
+        {"key": "single", "label": "단일 상품", "price": 163900, "supply": 149000, "summary": "제작 일체(위 포함 항목 전체) · 시안 2개", "detail": "퀄리티형 홈페이지 · 시안 2개 · 상업적 이용 가능", "days": 7, "revisions": "5회"}
       ],
       "extras": []
     }
