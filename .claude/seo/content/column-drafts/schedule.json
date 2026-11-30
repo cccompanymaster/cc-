@@ -112,6 +112,14 @@
     "moving-company-marketing",
     "tistory-adsense"
    ]
+  },
+  {
+   "date": "2026-11-30",
+   "slugs": [
+    "tiktok-ad",
+    "skin-care-shop-marketing",
+    "architect-marketing"
+   ]
   }
  ],
  "published": {
@@ -176,7 +184,10 @@
   "pediatric-clinic-marketing": "2026-11-28",
   "threads-marketing": "2026-11-29",
   "moving-company-marketing": "2026-11-29",
-  "tistory-adsense": "2026-11-29"
+  "tistory-adsense": "2026-11-29",
+  "tiktok-ad": "2026-11-30",
+  "skin-care-shop-marketing": "2026-11-30",
+  "architect-marketing": "2026-11-30"
  },
  "rewrite_batches": [
   {
