@@ -120,6 +120,14 @@
     "skin-care-shop-marketing",
     "architect-marketing"
    ]
+  },
+  {
+   "date": "2026-12-01",
+   "slugs": [
+    "search-ad-negative-keywords",
+    "psychiatry-clinic-marketing",
+    "naver-band-marketing"
+   ]
   }
  ],
  "published": {
@@ -187,7 +195,10 @@
   "tistory-adsense": "2026-11-29",
   "tiktok-ad": "2026-11-30",
   "skin-care-shop-marketing": "2026-11-30",
-  "architect-marketing": "2026-11-30"
+  "architect-marketing": "2026-11-30",
+  "search-ad-negative-keywords": "2026-12-01",
+  "psychiatry-clinic-marketing": "2026-12-01",
+  "naver-band-marketing": "2026-12-01"
  },
  "rewrite_batches": [
   {
