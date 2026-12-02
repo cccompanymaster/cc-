@@ -128,6 +128,14 @@
     "psychiatry-clinic-marketing",
     "naver-band-marketing"
    ]
+  },
+  {
+   "date": "2026-12-02",
+   "slugs": [
+    "pet-grooming-marketing",
+    "smartstore-side-job",
+    "kakao-moment-ad"
+   ]
   }
  ],
  "published": {
@@ -198,7 +206,10 @@
   "architect-marketing": "2026-11-30",
   "search-ad-negative-keywords": "2026-12-01",
   "psychiatry-clinic-marketing": "2026-12-01",
-  "naver-band-marketing": "2026-12-01"
+  "naver-band-marketing": "2026-12-01",
+  "pet-grooming-marketing": "2026-12-02",
+  "smartstore-side-job": "2026-12-02",
+  "kakao-moment-ad": "2026-12-02"
  },
  "rewrite_batches": [
   {
