@@ -144,6 +144,14 @@
     "appraiser-marketing",
     "ent-clinic-marketing"
    ]
+  },
+  {
+   "date": "2026-12-04",
+   "slugs": [
+    "photo-studio-marketing",
+    "naver-clip-marketing",
+    "car-wash-marketing"
+   ]
   }
  ],
  "published": {
@@ -220,7 +228,10 @@
   "kakao-moment-ad": "2026-12-02",
   "cleaning-company-marketing": "2026-12-03",
   "appraiser-marketing": "2026-12-03",
-  "ent-clinic-marketing": "2026-12-03"
+  "ent-clinic-marketing": "2026-12-03",
+  "photo-studio-marketing": "2026-12-04",
+  "naver-clip-marketing": "2026-12-04",
+  "car-wash-marketing": "2026-12-04"
  },
  "rewrite_batches": [
   {
