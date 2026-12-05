@@ -82,6 +82,8 @@ def client_catalog(cat):
                         for o in p['options']],
             'extras': [{k: e[k] for k in ('key', 'label', 'detail', 'price')} for e in p.get('extras', [])],
         }
+        if p.get('sameAsKmong') is False:   # 크몽과 가격이 다른 상품(결제창에 '크몽과 같은 가격'을 쓰지 않음)
+            out['products'][p['key']]['sameAsKmong'] = False
     return out
 
 

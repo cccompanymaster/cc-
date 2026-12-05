@@ -138,8 +138,10 @@ function openCheckout(pk, ok, from, qty) {
   opener = from || document.activeElement;
   $('checkout-title').textContent = p.name;
   $('coSub').textContent = p.options.some((o) => o.supply)
-    ? '노아홈페이지와 같은 가격 · 부가세 별도 표시가에 부가세 10%를 더해 결제 · 결제 후 작업 요청서로 자료를 받습니다'
-    : '크몽과 같은 가격 · VAT 포함 · 결제 후 작업 요청서로 키워드·자료를 받습니다';
+    ? '부가세 별도 표시가에 부가세 10%를 더해 결제 · 결제 후 작업 요청서로 자료를 받습니다'
+    : p.sameAsKmong === false
+      ? 'VAT 포함 · 결제 후 작업 요청서로 자료를 받습니다'
+      : '크몽과 같은 가격 · VAT 포함 · 결제 후 작업 요청서로 키워드·자료를 받습니다';
   sel.innerHTML = p.options.map((o) => `<option value="${esc(o.key)}">${esc(o.label)} — ${o.supply ? `${won(o.supply)} + VAT (${won(o.price)})` : won(o.price)}</option>`).join('');
   sel.value = p.options.some((o) => o.key === ok) ? ok : p.options[0].key;
   extrasBox.innerHTML = p.extras.map((e) => `<label><input type="checkbox" value="${esc(e.key)}"><span>${esc(e.label)}<small>${esc(e.detail)}</small></span><em>+${won(e.price)}</em></label>`).join('');

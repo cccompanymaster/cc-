@@ -430,17 +430,17 @@ window.NOAH_CATALOG = Object.freeze({
     {
      "key": "single",
      "label": "단일 상품",
-     "price": 163900,
+     "price": 149000,
      "summary": "제작 일체(위 포함 항목 전체) · 시안 2개",
      "detail": "퀄리티형 홈페이지 · 시안 2개 · 상업적 이용 가능",
      "days": 7,
      "revisions": "5회",
      "minQty": 1,
-     "svc": "homepage",
-     "supply": 149000
+     "svc": "homepage"
     }
    ],
-   "extras": []
+   "extras": [],
+   "sameAsKmong": false
   }
  }
 });
