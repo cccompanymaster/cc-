@@ -152,6 +152,14 @@
     "naver-clip-marketing",
     "car-wash-marketing"
    ]
+  },
+  {
+   "date": "2026-12-05",
+   "slugs": [
+    "used-car-dealer-marketing",
+    "camping-marketing",
+    "wedding-studio-marketing"
+   ]
   }
  ],
  "published": {
@@ -231,7 +239,10 @@
   "ent-clinic-marketing": "2026-12-03",
   "photo-studio-marketing": "2026-12-04",
   "naver-clip-marketing": "2026-12-04",
-  "car-wash-marketing": "2026-12-04"
+  "car-wash-marketing": "2026-12-04",
+  "used-car-dealer-marketing": "2026-12-05",
+  "camping-marketing": "2026-12-05",
+  "wedding-studio-marketing": "2026-12-05"
  },
  "rewrite_batches": [
   {
