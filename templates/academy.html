@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2E5BFF">
+<title>새길수학학원 — 밝은 교육형 학원 템플릿 데모 | NOAH T-03</title>
+<meta name="description" content="노아 웹 템플릿 T-03 '밝은 교육형' 데모 — 중등 수학학원 사이트 예시. 레벨 테스트, 반 구성, 월간 리포트, 교습비 공개 구조. 모든 인물·수치·후기는 가상입니다.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232E5BFF'/%3E%3Cpath d='M8 22 L14 14 L18 18 L24 9' stroke='%23FFC94A' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#FBFAF6;--paper:#FFFFFF;--ink:#16203A;--sub:#4B5470;--dim:#7A8197;--line:#E6E2D8;
+  --blue:#2E5BFF;--blue-ink:#1D3FD0;--blue-soft:#E8EEFF;--yellow:#FFC94A;--yellow-soft:#FFF3D1;
+  --coral:#FF6F59;--mint:#2FB58F;--mint-soft:#DDF5EC;
+  --max:1160px;--px:40px;--demo-h:36px;--radius:22px;
+  --font:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+}
+@media(max-width:768px){:root{--px:20px;--demo-h:52px}}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--demo-h) + 76px);background:var(--bg)}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;padding-top:var(--demo-h)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img,svg{display:block;max-width:100%}
+.inner{max-width:var(--max);margin:0 auto;padding:0 var(--px)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* 데모 리본 */
+.demo-bar{position:fixed;left:0;right:0;top:0;z-index:300;min-height:var(--demo-h);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 14px;padding:7px 14px;font-size:12.5px;font-weight:700;color:#16203A;background:linear-gradient(90deg,#FFE29A,#FFC94A);text-align:center;line-height:1.45}
+.demo-bar a{text-decoration:underline;white-space:nowrap}
+@media(max-width:560px){.demo-bar .db-x{display:none}}
+
+/* 헤더 */
+.hd{position:sticky;top:var(--demo-h);z-index:200;background:rgba(251,250,246,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent;transition:border-color .25s}
+.hd.scrolled{border-bottom-color:var(--line)}
+.hd .inner{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em}
+.logo svg{width:34px;height:34px}
+.logo small{display:block;font-size:11px;font-weight:600;color:var(--dim);letter-spacing:.02em;margin-top:-3px}
+.nav{display:flex;align-items:center;gap:26px;font-size:15px;font-weight:600;color:var(--sub)}
+.nav a:hover{color:var(--blue)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border-radius:999px;font-weight:700;font-size:15.5px;transition:transform .2s,background .2s,box-shadow .2s;white-space:nowrap}
+.btn-pri{background:var(--blue);color:#fff;box-shadow:0 8px 22px rgba(46,91,255,.28)}
+.btn-pri:hover{background:var(--blue-ink);transform:translateY(-2px)}
+.btn-sec{background:var(--paper);color:var(--ink);border:1.5px solid var(--ink)}
+.btn-sec:hover{background:var(--ink);color:#fff}
+.btn-sm{height:42px;padding:0 18px;font-size:14.5px}
+.menu-btn{display:none;width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);align-items:center;justify-content:center}
+.menu-btn span{display:block;width:18px;height:2px;background:var(--ink);position:relative}
+.menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0;width:18px;height:2px;background:var(--ink)}
+.menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}
+@media(max-width:920px){
+  .nav{display:none;position:absolute;left:0;right:0;top:72px;flex-direction:column;align-items:stretch;gap:0;background:var(--paper);border-bottom:1px solid var(--line);padding:8px var(--px) 18px}
+  .nav.open{display:flex}
+  .nav a{padding:13px 2px;border-bottom:1px solid var(--line)}
+  .nav .btn{margin-top:14px;border-bottom:0;color:#fff}
+  .menu-btn{display:inline-flex}
+}
+
+/* 히어로 */
+.hero{position:relative;padding:72px 0 88px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(46,91,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(46,91,255,.07) 1px,transparent 1px);background-size:28px 28px;-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent 95%);mask-image:linear-gradient(180deg,#000 30%,transparent 95%)}
+.hero .inner{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:var(--paper);border:1.5px solid var(--ink);font-size:13.5px;font-weight:700}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px var(--mint-soft)}
+.hero h1{font-size:clamp(36px,4.4vw,58px);line-height:1.13;letter-spacing:-.04em;font-weight:850;margin:22px 0 22px}
+.mark{position:relative;white-space:nowrap;z-index:0}
+.mark::after{content:"";position:absolute;left:-4px;right:-4px;bottom:.08em;height:.36em;background:var(--yellow);z-index:-1;border-radius:4px;transform:skewX(-8deg)}
+.hero p.lead{font-size:clamp(16.5px,1.6vw,19px);color:var(--sub);max-width:520px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero-note{margin-top:22px;font-size:13px;color:var(--dim)}
+
+.board{position:relative;max-width:470px;margin-left:auto;width:100%;isolation:isolate}
+.note-card{position:relative;background:var(--paper);border:1.5px solid var(--ink);border-radius:var(--radius);padding:26px 26px 22px;box-shadow:10px 10px 0 var(--ink)}
+.note-head{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:15px}
+.note-head span{font-size:12px;font-weight:700;color:var(--blue);background:var(--blue-soft);padding:4px 10px;border-radius:999px}
+.note-list{list-style:none;margin:18px 0 6px;display:grid;gap:10px}
+.note-list li{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:14px;background:var(--bg);font-size:14.5px;font-weight:600}
+.note-list b{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;font-size:13px;color:#fff;flex:none}
+.note-list .ok b{background:var(--mint)}.note-list .re b{background:var(--coral)}
+.note-list em{margin-left:auto;font-style:normal;font-size:12px;color:var(--dim);font-weight:600;white-space:nowrap}
+.chart{margin-top:16px;padding-top:14px;border-top:1.5px dashed var(--line)}
+.chart small{font-size:12px;color:var(--dim);font-weight:700}
+.shape{position:absolute;z-index:-1}
+.s1{width:92px;height:92px;border-radius:50%;background:var(--yellow);top:-30px;right:-26px}
+.s2{width:0;height:0;border-left:44px solid transparent;border-right:44px solid transparent;border-bottom:76px solid var(--coral);bottom:-34px;left:-30px;transform:rotate(-12deg)}
+.s3{width:64px;height:64px;border-radius:16px;background:var(--mint);bottom:36px;right:-36px;transform:rotate(14deg)}
+@media (prefers-reduced-motion:no-preference){
+  .s1{animation:float 7s ease-in-out infinite}.s3{animation:float 8s ease-in-out -2s infinite}
+  @keyframes float{50%{translate:0 -10px}}
+}
+@media(max-width:920px){
+  .hero{padding:44px 0 64px}
+  .hero .inner{grid-template-columns:minmax(0,1fr);gap:56px}
+  .board{margin:0 auto;max-width:440px}
+}
+@media(max-width:480px){.note-card{box-shadow:6px 6px 0 var(--ink);padding:22px 18px 18px}.s1{width:70px;height:70px;right:-10px}.s3{right:-8px}}
+
+/* 공통 섹션 */
+section{position:relative}
+.sec{padding:96px 0}
+.sec-alt{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.eyebrow{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.12em;color:var(--blue);text-transform:uppercase}
+.sec h2{font-size:clamp(28px,3.6vw,42px);line-height:1.22;letter-spacing:-.035em;font-weight:820;margin:10px 0 14px}
+.sec .desc{color:var(--sub);font-size:17px;max-width:620px}
+.sec-head{margin-bottom:44px}
+@media(max-width:768px){.sec{padding:68px 0}.sec-head{margin-bottom:32px}}
+
+/* 숫자 띠 */
+.facts{background:var(--ink);color:#fff}
+.facts .inner{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.fact{padding:30px 22px;border-left:1px solid rgba(255,255,255,.12)}
+.fact:first-child{border-left:0}
+.fact b{display:block;font-size:clamp(28px,3vw,38px);font-weight:850;letter-spacing:-.03em;color:var(--yellow);line-height:1.15}
+.fact span{font-size:14.5px;color:rgba(255,255,255,.72)}
+@media(max-width:768px){.facts .inner{grid-template-columns:repeat(2,minmax(0,1fr));padding:0}.fact{padding:22px var(--px)}.fact:nth-child(3){border-left:0}.fact:nth-child(n+3){border-top:1px solid rgba(255,255,255,.12)}}
+
+/* 고민 카드 */
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.worry{background:var(--paper);border:1.5px solid var(--line);border-radius:var(--radius);padding:28px 26px;transition:transform .25s,border-color .25s}
+.worry:hover{transform:translateY(-4px);border-color:var(--ink)}
+.worry .ic{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.worry:nth-child(1) .ic{background:var(--yellow-soft)}.worry:nth-child(2) .ic{background:#FFE4DF}.worry:nth-child(3) .ic{background:var(--blue-soft)}
+.worry h3{font-size:19px;line-height:1.45;letter-spacing:-.02em;margin-bottom:10px}
+.worry p{color:var(--sub);font-size:15.5px}
+@media(max-width:920px){.cards3{grid-template-columns:minmax(0,1fr)}}
+
+/* 4단계 */
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:st;position:relative}
+.steps::before{content:"";position:absolute;left:8%;right:8%;top:34px;height:2px;background:repeating-linear-gradient(90deg,var(--ink) 0 8px,transparent 8px 16px);opacity:.35}
+.step{position:relative;background:var(--bg);border:1.5px solid var(--line);border-radius:var(--radius);padding:24px 22px}
+.step .no{display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:var(--paper);border:2px solid var(--ink);font-weight:850;font-size:18px;margin-bottom:18px;position:relative}
+.step:nth-child(1) .no{background:var(--yellow)}.step:nth-child(2) .no{background:#FFD3CB}.step:nth-child(3) .no{background:var(--mint-soft)}.step:nth-child(4) .no{background:var(--blue-soft)}
+.step h3{font-size:18.5px;letter-spacing:-.02em;margin-bottom:8px}
+.step p{font-size:15px;color:var(--sub)}
+.step small{display:inline-block;margin-top:12px;font-size:12.5px;font-weight:700;color:var(--blue)}
+@media(max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps::before{display:none}}
+@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+/* 표 */
+.tbl{overflow-x:auto;border:1.5px solid var(--ink);border-radius:var(--radius);background:var(--paper);-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;min-width:620px;font-size:15px}
+caption{caption-side:top;text-align:left;padding:18px 22px 4px;font-size:13px;font-weight:700;color:var(--dim)}
+th,td{padding:15px 22px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-size:13.5px;color:var(--dim);font-weight:700}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:#FAFBFF}
+td b{font-weight:800}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:700;background:var(--blue-soft);color:var(--blue-ink)}
+.tag.y{background:var(--yellow-soft);color:#8A5B00}.tag.m{background:var(--mint-soft);color:#156B53}
+.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+.tbl-note{margin-top:14px;font-size:14px;color:var(--dim)}
+
+/* 리포트 */
+.report{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.ticks{list-style:none;margin-top:24px;display:grid;gap:12px}
+.ticks li{display:flex;gap:12px;font-size:16px;color:var(--sub)}
+.ticks li::before{content:"";flex:none;width:22px;height:22px;margin-top:3px;border-radius:50%;background:var(--mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.rp{background:var(--bg);border:1.5px solid var(--ink);border-radius:var(--radius);padding:28px;box-shadow:10px 10px 0 var(--blue)}
+.rp-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start;padding-bottom:16px;border-bottom:1.5px solid var(--line)}
+.rp-top b{font-size:18px;letter-spacing:-.02em}
+.rp-top small{display:block;font-size:13px;color:var(--dim);font-weight:600}
+.rp-top .tag{flex:none}
+.bars{list-style:none;display:grid;gap:14px;margin:20px 0}
+.bars li{display:grid;grid-template-columns:96px minmax(0,1fr) 44px;gap:12px;align-items:center;font-size:14px;font-weight:600}
+.bar{height:12px;border-radius:999px;background:#EDEBE4;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px;background:var(--blue);width:0;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.bars li:nth-child(2) .bar i{background:var(--mint)}.bars li:nth-child(3) .bar i{background:var(--coral)}
+.bars em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.rp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rp-grid div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.rp-grid small{display:block;font-size:12px;color:var(--dim);font-weight:700}
+.rp-grid b{font-size:15.5px;letter-spacing:-.01em}
+.rp-foot{margin-top:14px;font-size:12px;color:var(--dim)}
+@media(max-width:920px){.report{grid-template-columns:minmax(0,1fr);gap:40px}}
+@media(max-width:480px){.rp{padding:22px 18px;box-shadow:6px 6px 0 var(--blue)}.bars li{grid-template-columns:78px minmax(0,1fr) 40px;font-size:13px}.rp-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* 강사 */
+.teachers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.tc{background:var(--paper);border:1.5px solid var(--line);border-radius:var(--radius);padding:26px}
+.tc-top{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.av{width:58px;height:58px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-weight:850;font-size:20px;color:var(--ink);flex:none}
+.tc:nth-child(1) .av{background:var(--yellow)}.tc:nth-child(2) .av{background:#FFD3CB}.tc:nth-child(3) .av{background:var(--mint-soft)}
+.tc h3{font-size:18px;letter-spacing:-.02em}
+.tc-top small{display:block;font-size:13px;color:var(--dim);font-weight:600}
+.tc p{font-size:15px;color:var(--sub)}
+.tc ul{list-style:none;margin-top:14px;display:flex;flex-wrap:wrap;gap:6px}
+.tc li{font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+@media(max-width:920px){.teachers{grid-template-columns:minmax(0,1fr)}}
+
+/* 후기 */
+.voices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.vc{background:var(--bg);border-radius:var(--radius);padding:26px;border:1.5px dashed var(--line)}
+.vc p{font-size:16px;line-height:1.75;letter-spacing:-.01em}
+.vc p::before{content:"“";display:block;font-size:44px;line-height:.8;color:var(--blue);font-weight:850;margin-bottom:8px}
+.vc footer{margin-top:16px;font-size:13px;color:var(--dim);font-weight:600;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:920px){.voices{grid-template-columns:minmax(0,1fr)}}
+
+/* FAQ */
+.faq{display:grid;gap:12px;max-width:860px}
+.faq details{background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:0 22px;transition:border-color .2s}
+.faq details[open]{border-color:var(--ink)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:14px;align-items:center;padding:20px 0;font-weight:700;font-size:16.5px;letter-spacing:-.01em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;background:var(--blue-soft);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:600;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 20px;color:var(--sub);font-size:15.5px}
+
+/* CTA 띠 */
+.cta-band{background:var(--blue);color:#fff;border-radius:32px;padding:56px 52px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:32px;align-items:center;position:relative;overflow:hidden}
+.cta-band::after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:var(--yellow);right:-70px;top:-90px;opacity:.95}
+.cta-band h2{font-size:clamp(26px,3.2vw,38px);line-height:1.25;letter-spacing:-.035em;font-weight:820;position:relative;z-index:1}
+.cta-band p{color:rgba(255,255,255,.82);margin-top:12px;position:relative;z-index:1}
+.cta-acts{display:flex;flex-direction:column;gap:12px;position:relative;z-index:1}
+.cta-acts .btn-pri{background:#fff;color:var(--blue-ink);box-shadow:none}
+.cta-acts .btn-pri:hover{background:var(--yellow);color:var(--ink)}
+.cta-acts .btn-sec{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+.cta-acts .btn-sec:hover{background:#fff;color:var(--blue-ink)}
+@media(max-width:860px){.cta-band{grid-template-columns:minmax(0,1fr);padding:40px 24px;border-radius:26px}.cta-band::after{width:160px;height:160px;right:-60px;top:-70px}}
+
+/* 푸터 */
+.ft{padding:52px 0 64px;font-size:13.5px;color:var(--dim)}
+.ft .inner{display:grid;gap:14px}
+.ft b{color:var(--ink);font-size:16px}
+.ft p{line-height:1.8}
+.ft .demo{font-size:12.5px;padding-top:14px;border-top:1px solid var(--line)}
+.ft a{text-decoration:underline}
+
+/* 등장 */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.bar i{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="demo-bar" id="demoBar" role="note">🧩 NOAH 템플릿 T-03 · 학원 데모<span class="db-x"> — 밝은 교육형, 인물·수치·후기는 예시입니다</span> <a href="https://noahgroup.co.kr/contact.html">이 템플릿으로 제작 문의 →</a></div>
+
+<header class="hd" id="top">
+  <div class="inner">
+    <a href="#top" class="logo" aria-label="새길수학학원 처음으로">
+      <svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#2E5BFF"/><path d="M8 24 L14.5 15.5 L19 20 L26 10" stroke="#FFC94A" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="10" r="2.6" fill="#fff"/></svg>
+      <span>새길수학<small>초5–중3 수학 전문</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="주요 메뉴">
+      <a href="#process">수업 방식</a>
+      <a href="#classes">반 구성</a>
+      <a href="#report">월간 리포트</a>
+      <a href="#teachers">강사진</a>
+      <a href="#fee">교습비</a>
+      <a href="#apply" class="btn btn-pri btn-sm">레벨 테스트 신청</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav"><span></span><b class="sr">메뉴 열기</b></button>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="inner">
+    <div>
+      <span class="chip"><i></i>2027학년도 겨울 특강 상담 중</span>
+      <h1>틀린 문제가<br><span class="mark">다음 실력</span>이 되는 곳</h1>
+      <p class="lead">반 정원은 8명 이하입니다. 주 2회 정규 수업과 주 1회 오답 클리닉으로, 아는 것과 푸는 것 사이의 거리를 좁힙니다.</p>
+      <div class="hero-cta">
+        <a href="#apply" class="btn btn-pri">무료 레벨 테스트 신청</a>
+        <a href="#fee" class="btn btn-sec">교습비 먼저 보기</a>
+      </div>
+      <p class="hero-note">학원등록번호 제0000-00호(예시) · 교습비는 교육지원청 등록 금액 그대로 게시합니다</p>
+    </div>
+    <div class="board" aria-hidden="true">
+      <span class="shape s1"></span><span class="shape s2"></span><span class="shape s3"></span>
+      <div class="note-card">
+        <div class="note-head">오답 노트 · 12월 1주차 <span>중2 기본반</span></div>
+        <ul class="note-list">
+          <li class="ok"><b>✓</b>일차함수 그래프의 기울기 <em>다시 풀어 맞힘</em></li>
+          <li class="re"><b>↺</b>연립방정식 활용 — 속력 <em>클리닉 예약</em></li>
+          <li class="ok"><b>✓</b>부등식 범위 구하기 <em>설명 완료</em></li>
+        </ul>
+        <div class="chart">
+          <small>단원 평가 정답률 (예시)</small>
+          <svg viewBox="0 0 400 120" role="img" aria-label="정답률 추이 예시 그래프">
+            <g stroke="#E6E2D8" stroke-width="1"><line x1="0" y1="20" x2="400" y2="20"/><line x1="0" y1="60" x2="400" y2="60"/><line x1="0" y1="100" x2="400" y2="100"/></g>
+            <path d="M10 92 C 70 88, 110 70, 160 66 S 260 40, 300 34 S 370 18, 392 16" fill="none" stroke="#2E5BFF" stroke-width="4" stroke-linecap="round"/>
+            <g fill="#fff" stroke="#2E5BFF" stroke-width="3"><circle cx="10" cy="92" r="6"/><circle cx="160" cy="66" r="6"/><circle cx="300" cy="34" r="6"/></g>
+            <circle cx="392" cy="16" r="8" fill="#FFC94A" stroke="#16203A" stroke-width="2.5"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="facts" aria-label="수업 운영 기준">
+  <div class="inner">
+    <div class="fact"><b>8명</b><span>반 정원 이하</span></div>
+    <div class="fact"><b>주 2회</b><span>정규 수업</span></div>
+    <div class="fact"><b>주 1회</b><span>오답 클리닉</span></div>
+    <div class="fact"><b>월 1회</b><span>학부모 리포트</span></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="inner">
+    <div class="sec-head rv">
+      <span class="eyebrow">Why</span>
+      <h2>상담에서 가장 많이 듣는 세 가지</h2>
+      <p class="desc">고민마다 수업 안에서 확인하는 방법을 정해 두었습니다.</p>
+    </div>
+    <div class="cards3">
+      <article class="worry rv">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#16203A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5h.01"/></svg></div>
+        <h3>“개념은 아는데<br>시험만 보면 틀려요”</h3>
+        <p>풀이 순서를 말로 설명하게 해서, 아는 것과 푸는 것의 차이가 어디서 생기는지 찾습니다.</p>
+      </article>
+      <article class="worry rv">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#16203A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M14 3v5h5"/><path d="M9 14l2 2 4-4"/></svg></div>
+        <h3>“숙제는 해 오는데<br>혼자서는 못 풀어요”</h3>
+        <p>오답 클리닉에서 비슷한 문제를 다시 풀고, 막힌 지점을 오답 노트에 남겨 다음 수업으로 넘깁니다.</p>
+      </article>
+      <article class="worry rv">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#16203A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
+        <h3>“학원에서 무엇을 배우는지<br>잘 모르겠어요”</h3>
+        <p>매달 단원별 정답률과 과제 수행, 다음 달 계획을 정리한 리포트를 학부모님께 보내 드립니다.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-alt" id="process">
+  <div class="inner">
+    <div class="sec-head rv">
+      <span class="eyebrow">Process</span>
+      <h2>수업은 이렇게 진행됩니다</h2>
+      <p class="desc">처음 상담부터 매달 받는 리포트까지, 네 단계로 같은 기준을 지킵니다.</p>
+    </div>
+    <ol class="steps">
+      <li class="step rv"><span class="no">01</span><h3>레벨 테스트</h3><p>학년 진도 기준 40분 테스트와 함께 풀이 과정을 직접 보며 막히는 지점을 확인합니다.</p><small>무료 · 약 40분</small></li>
+      <li class="step rv"><span class="no">02</span><h3>반 배정 상담</h3><p>결과지를 함께 보며 진도와 속도가 맞는 반을 추천하고, 첫 달 목표를 정합니다.</p><small>학부모 상담 15분</small></li>
+      <li class="step rv"><span class="no">03</span><h3>수업 + 오답 클리닉</h3><p>주 2회 정규 수업에서 개념과 유형을 익히고, 주 1회 클리닉에서 틀린 문제를 다시 풉니다.</p><small>반 정원 8명 이하</small></li>
+      <li class="step rv"><span class="no">04</span><h3>월간 리포트</h3><p>단원별 정답률, 과제 수행, 다음 달 계획을 정리해 매달 첫 주에 보내 드립니다.</p><small>문자·카카오톡 발송</small></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="classes">
+  <div class="inner">
+    <div class="sec-head rv">
+      <span class="eyebrow">Classes</span>
+      <h2>반 구성과 시간표</h2>
+      <p class="desc">학년마다 진도를 나눠 운영합니다. 정원이 찬 반은 대기 순서대로 안내합니다.</p>
+    </div>
+    <div class="tbl rv">
+      <table>
+        <caption>2027학년도 1학기 시간표 (예시)</caption>
+        <thead><tr><th scope="col">학년</th><th scope="col">반</th><th scope="col">수업 요일</th><th scope="col">시간</th><th scope="col">정원</th></tr></thead>
+        <tbody>
+          <tr><td><b>초5</b></td><td><span class="tag y">개념반</span></td><td>월 · 목</td><td class="num">17:00 – 18:30</td><td class="num">8명</td></tr>
+          <tr><td><b>초6</b></td><td><span class="tag y">개념반</span></td><td>화 · 금</td><td class="num">17:00 – 18:30</td><td class="num">8명</td></tr>
+          <tr><td><b>중1</b></td><td><span class="tag">기본반</span></td><td>월 · 목</td><td class="num">18:40 – 20:40</td><td class="num">8명</td></tr>
+          <tr><td><b>중2</b></td><td><span class="tag">기본반</span> <span class="tag">심화반</span></td><td>화 · 금</td><td class="num">18:40 – 20:40</td><td class="num">8명</td></tr>
+          <tr><td><b>중3</b></td><td><span class="tag m">고등 준비반</span></td><td>수 · 토</td><td class="num">수 19:00 – 21:30<br>토 10:00 – 12:30</td><td class="num">8명</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tbl-note">오답 클리닉은 수요일 16:00–18:00, 토요일 13:30–15:30 가운데 하나를 고릅니다. (예시)</p>
+  </div>
+</section>
+
+<section class="sec sec-alt" id="report">
+  <div class="inner report">
+    <div class="rv">
+      <span class="eyebrow">Monthly report</span>
+      <h2>매달 이런 리포트를<br>받아 보십니다</h2>
+      <p class="desc">점수만 보내지 않습니다. 무엇을 틀렸고, 다음 달에 무엇을 다시 할지까지 적습니다.</p>
+      <ul class="ticks">
+        <li>단원별 정답률과 지난달 대비 변화</li>
+        <li>과제 수행과 오답 클리닉 참여 기록</li>
+        <li>담당 강사의 한 줄 의견과 다음 달 계획</li>
+      </ul>
+    </div>
+    <div class="rp rv" aria-label="월간 리포트 예시 화면">
+      <div class="rp-top">
+        <div><b>11월 월간 리포트</b><small>중2 기본반 · 학생 A</small></div>
+        <span class="tag">예시 화면</span>
+      </div>
+      <ul class="bars">
+        <li>일차함수<span class="bar"><i data-w="92"></i></span><em>92%</em></li>
+        <li>연립방정식<span class="bar"><i data-w="78"></i></span><em>78%</em></li>
+        <li>부등식<span class="bar"><i data-w="64"></i></span><em>64%</em></li>
+      </ul>
+      <div class="rp-grid">
+        <div><small>과제 수행</small><b>18 / 20회</b></div>
+        <div><small>오답 클리닉</small><b>4회 참여</b></div>
+        <div><small>강사 의견</small><b>활용 문제 식 세우기 연습 필요</b></div>
+        <div><small>12월 계획</small><b>부등식 클리닉 2회 추가</b></div>
+      </div>
+      <p class="rp-foot">※ 이 화면의 수치는 예시입니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="teachers">
+  <div class="inner">
+    <div class="sec-head rv">
+      <span class="eyebrow">Teachers</span>
+      <h2>가르치는 사람</h2>
+      <p class="desc">담당 강사가 수업과 클리닉, 리포트까지 직접 맡습니다.</p>
+    </div>
+    <div class="teachers">
+      <article class="tc rv">
+        <div class="tc-top"><div class="av" aria-hidden="true">김</div><div><h3>김도윤 원장</h3><small>중2·중3 담당</small></div></div>
+        <p>“틀린 이유를 학생이 자기 말로 설명할 수 있을 때까지 같은 문제로 돌아갑니다.”</p>
+        <ul><li>수학교육 전공</li><li>중등 수학 강의 12년</li></ul>
+      </article>
+      <article class="tc rv">
+        <div class="tc-top"><div class="av" aria-hidden="true">이</div><div><h3>이서연 강사</h3><small>중1 담당</small></div></div>
+        <p>“중학교 첫 시험 전에 문제를 읽는 습관부터 같이 만듭니다.”</p>
+        <ul><li>수학과 졸업</li><li>중등 수학 강의 7년</li></ul>
+      </article>
+      <article class="tc rv">
+        <div class="tc-top"><div class="av" aria-hidden="true">박</div><div><h3>박준호 강사</h3><small>초5·초6 담당</small></div></div>
+        <p>“분수와 비례가 흔들리면 중학교 수학이 어려워집니다. 그 두 가지를 단단히 합니다.”</p>
+        <ul><li>초등교육 전공</li><li>초등 수학 강의 9년</li></ul>
+      </article>
+    </div>
+    <p class="tbl-note">※ 강사 이름·경력은 예시입니다.</p>
+  </div>
+</section>
+
+<section class="sec sec-alt" id="fee">
+  <div class="inner">
+    <div class="sec-head rv">
+      <span class="eyebrow">Tuition</span>
+      <h2>교습비를 먼저 공개합니다</h2>
+      <p class="desc">상담 전에 비용부터 확인하실 수 있게, 교육지원청에 등록한 교습비를 그대로 적었습니다.</p>
+    </div>
+    <div class="tbl rv">
+      <table>
+        <caption>월 교습비 (2027학년도 1학기, 예시 금액)</caption>
+        <thead><tr><th scope="col">과정</th><th scope="col">수업</th><th scope="col">월 교습비</th><th scope="col">교재비</th><th scope="col">포함 내용</th></tr></thead>
+        <tbody>
+          <tr><td><b>초등 개념반</b></td><td>주 2회 · 90분</td><td class="num"><b>280,000원</b></td><td>실비</td><td>오답 클리닉 · 월간 리포트</td></tr>
+          <tr><td><b>중등 기본·심화반</b></td><td>주 2회 · 120분</td><td class="num"><b>340,000원</b></td><td>실비</td><td>오답 클리닉 · 월간 리포트</td></tr>
+          <tr><td><b>중3 고등 준비반</b></td><td>주 2회 · 150분</td><td class="num"><b>380,000원</b></td><td>실비</td><td>오답 클리닉 · 월간 리포트</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tbl-note">교습비는 학원 안에도 같은 내용으로 게시하며, 반환은 학원법이 정한 교습비 반환 기준을 따릅니다. 표의 금액은 데모용 예시입니다.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="inner">
+    <div class="sec-head rv">
+      <span class="eyebrow">Voices</span>
+      <h2>학부모님 이야기</h2>
+      <p class="desc">데모 화면의 후기는 예시 문장입니다. 실제 사이트에는 동의를 받은 후기만 싣습니다.</p>
+    </div>
+    <div class="voices">
+      <figure class="vc rv"><p>리포트에 틀린 단원과 다음 달 계획이 같이 와서, 집에서 무엇을 도와야 할지 알게 됐어요.</p><footer><span>중2 학부모</span><span>예시 후기</span></footer></figure>
+      <figure class="vc rv"><p>레벨 테스트 때 풀이 과정을 같이 봐 주셔서, 왜 이 반을 추천하는지 이해하고 등록했습니다.</p><footer><span>초6 학부모</span><span>예시 후기</span></footer></figure>
+      <figure class="vc rv"><p>정원이 적어서 질문을 못 하고 넘어가는 일이 줄었다고 아이가 먼저 말하더라고요.</p><footer><span>중1 학부모</span><span>예시 후기</span></footer></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-alt">
+  <div class="inner">
+    <div class="sec-head rv">
+      <span class="eyebrow">FAQ</span>
+      <h2>자주 묻는 질문</h2>
+    </div>
+    <div class="faq rv">
+      <details><summary>레벨 테스트에 비용이 드나요?</summary><p>무료입니다. 약 40분 테스트 뒤 15분 동안 결과지를 보며 상담합니다. 상담 후 등록 여부는 천천히 정하셔도 됩니다. (예시)</p></details>
+      <details><summary>결석하면 보강이 되나요?</summary><p>미리 알려 주시면 같은 주의 오답 클리닉 시간에 빠진 진도를 보강합니다. 시험 기간에는 보강 시간을 따로 공지합니다. (예시)</p></details>
+      <details><summary>숙제는 어느 정도 나오나요?</summary><p>수업 1회당 30–40분 분량입니다. 다 풀지 못한 문제는 표시만 해 오면 클리닉에서 함께 다룹니다. (예시)</p></details>
+      <details><summary>교습비는 어떻게 돌려받나요?</summary><p>학원법 시행령이 정한 교습비 반환 기준을 따릅니다. 교습 기간 가운데 지난 기간에 따라 돌려받는 금액이 정해지며, 반환 요청은 원장 상담으로 접수합니다.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="apply">
+  <div class="inner">
+    <div class="cta-band rv">
+      <div>
+        <h2>첫 수업 전에,<br>지금 어디에 서 있는지부터 확인하세요</h2>
+        <p>레벨 테스트는 평일 15:00–21:00, 토요일 10:00–16:00에 예약할 수 있습니다. (예시)</p>
+      </div>
+      <div class="cta-acts">
+        <a href="#apply" class="btn btn-pri">무료 레벨 테스트 신청</a>
+        <a href="#apply" class="btn btn-sec">전화 상담 02-000-0000</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="inner">
+    <b>새길수학학원</b>
+    <p>학원등록번호 제0000-00호(예시) · 교습과목 수학(중등·초등) · 대표 김도윤(예시)<br>서울특별시 ○○구 ○○로 00, 3층 (가상 주소) · 전화 02-000-0000</p>
+    <p class="demo">이 페이지는 노아(NOAH) 템플릿 T-03 데모입니다. 학원 이름·인물·수치·후기·금액은 모두 예시입니다. <a href="index.html">템플릿 갤러리로 돌아가기</a> · <a href="https://noahgroup.co.kr/contact.html">이 템플릿으로 제작 문의</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var bar=document.getElementById('demoBar'),root=document.documentElement;
+  var setH=function(){root.style.setProperty('--demo-h',bar.offsetHeight+'px');};
+  setH();addEventListener('resize',setH);
+  var hd=document.querySelector('.hd'),btn=document.getElementById('menuBtn'),nav=document.getElementById('nav');
+  btn.addEventListener('click',function(){var o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o);});
+  nav.addEventListener('click',function(e){if(e.target.closest('a')){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');}});
+  var onScroll=function(){hd.classList.toggle('scrolled',scrollY>8);};
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els=document.querySelectorAll('.rv');
+  if(reduce||!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('in');});}
+  else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -40px 0px'});els.forEach(function(el){io.observe(el);});}
+  var bars=document.querySelectorAll('.bar i');
+  var fill=function(){bars.forEach(function(b){b.style.width=b.getAttribute('data-w')+'%';});};
+  if(reduce||!('IntersectionObserver' in window)){fill();}
+  else{var bo=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting;})){fill();bo.disconnect();}},{threshold:.4});bo.observe(document.querySelector('.bars'));}
+})();
+</script>
+</body>
+</html>
