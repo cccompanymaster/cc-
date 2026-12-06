@@ -4,7 +4,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://noahgroup.co.kr/</loc>
-    <lastmod>2026-09-14</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://noahgroup.co.kr/"/>
@@ -27,7 +27,7 @@
   </url>
   <url>
     <loc>https://noahgroup.co.kr/index-en.html</loc>
-    <lastmod>2026-05-21</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://noahgroup.co.kr/"/>
@@ -37,7 +37,7 @@
   </url>
   <url>
     <loc>https://noahgroup.co.kr/index-zh.html</loc>
-    <lastmod>2026-05-21</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://noahgroup.co.kr/"/>
@@ -47,7 +47,7 @@
   </url>
   <url>
     <loc>https://noahgroup.co.kr/about.html</loc>
-    <lastmod>2026-09-14</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://noahgroup.co.kr/assets/photos/17-about-office-1200.webp</image:loc></image:image>
@@ -55,7 +55,7 @@
   </url>
   <url>
     <loc>https://noahgroup.co.kr/team.html</loc>
-    <lastmod>2026-09-14</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image><image:loc>https://noahgroup.co.kr/assets/photos/13-team-professional-1200.webp</image:loc></image:image>
@@ -65,7 +65,7 @@
   </url>
   <url>
     <loc>https://noahgroup.co.kr/contact.html</loc>
-    <lastmod>2026-09-14</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://noahgroup.co.kr/assets/photos/18-contact-consultation-1200.webp</image:loc></image:image>
@@ -73,7 +73,7 @@
   </url>
   <url>
     <loc>https://noahgroup.co.kr/work.html</loc>
-    <lastmod>2026-09-14</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image><image:loc>https://noahgroup.co.kr/assets/photos/07-review-dermatology-1200.webp</image:loc></image:image>
@@ -86,13 +86,13 @@
   </url>
   <url>
     <loc>https://noahgroup.co.kr/shop.html</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://noahgroup.co.kr/products-en.html</loc>
-    <lastmod>2026-05-21</lastmod>
+    <lastmod>2026-11-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://noahgroup.co.kr/shop.html"/>
@@ -102,7 +102,7 @@
   </url>
   <url>
     <loc>https://noahgroup.co.kr/products-zh.html</loc>
-    <lastmod>2026-05-21</lastmod>
+    <lastmod>2026-11-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://noahgroup.co.kr/shop.html"/>
@@ -112,7 +112,7 @@
   </url>
   <url>
     <loc>https://noahgroup.co.kr/impact-2026.html</loc>
-    <lastmod>2026-05-21</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
   </url>

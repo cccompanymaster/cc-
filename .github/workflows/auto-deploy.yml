@@ -49,13 +49,17 @@ jobs:
           KEY = "db4892bcddb73d10b7e088975806de3b"
           diff = subprocess.run(["git", "diff", "--name-only", "--diff-filter=AM", os.environ["BEFORE"], os.environ["AFTER"]],
                                 capture_output=True, text=True).stdout.split()
+          import glob, xml.etree.ElementTree as ET
+          listed = {node.text for sm in glob.glob("sitemap-*.xml")
+                    for node in ET.parse(sm).findall("{*}url/{*}loc")}
           urls = []
           for f in diff:
               if f.startswith((".", "templates/")) or not f.endswith((".html", ".xml", ".txt")):
                   continue
-              if f.endswith("index.html"):
+              if f == "index.html" or f.endswith("/index.html"):
                   f = f[: -len("index.html")]
-              urls.append(B + f)
+              if B + f in listed:
+                  urls.append(B + f)
           if not urls:
               print("no changed pages"); raise SystemExit
           body = json.dumps({"host": "noahgroup.co.kr", "key": KEY, "keyLocation": B + KEY + ".txt", "urlList": urls[:10000]}).encode()

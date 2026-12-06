@@ -4,7 +4,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://noahgroup.co.kr/articles/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
   </url>
@@ -22,13 +22,13 @@
   </url>
   <url>
     <loc>https://noahgroup.co.kr/articles/startup-launch-marketing-d90.html</loc>
-    <lastmod>2026-10-20</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://noahgroup.co.kr/articles/b2b-leadgen-marketing.html</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -52,7 +52,7 @@
   </url>
   <url>
     <loc>https://noahgroup.co.kr/articles/cafe-top-ranking.html</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -64,13 +64,13 @@
   </url>
   <url>
     <loc>https://noahgroup.co.kr/articles/viral-success-cases-2026.html</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://noahgroup.co.kr/articles/blog-outsourcing-vs-inhouse.html</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-11-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -82,7 +82,7 @@
   </url>
   <url>
     <loc>https://noahgroup.co.kr/articles/ai-search-geo-2026.html</loc>
-    <lastmod>2026-10-21</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -100,19 +100,19 @@
   </url>
   <url>
     <loc>https://noahgroup.co.kr/articles/blog-top-ranking-2026.html</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-11-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://noahgroup.co.kr/articles/place-top-ranking-2026.html</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://noahgroup.co.kr/articles/blog-ad-cost-guide.html</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -130,13 +130,13 @@
   </url>
   <url>
     <loc>https://noahgroup.co.kr/articles/hospital-specialty-marketing.html</loc>
-    <lastmod>2026-10-21</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://noahgroup.co.kr/articles/industry-blog-marketing.html</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
@@ -154,61 +154,61 @@
   </url>
   <url>
     <loc>https://noahgroup.co.kr/articles/smartstore-top-ranking.html</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-11-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://noahgroup.co.kr/articles/cpa-viral-agency-guide.html</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-11-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://noahgroup.co.kr/authors/</loc>
-    <lastmod>2026-09-14</lastmod>
+    <lastmod>2026-11-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://noahgroup.co.kr/authors/kim-siwoo.html</loc>
-    <lastmod>2026-05-21</lastmod>
+    <lastmod>2026-11-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://noahgroup.co.kr/authors/lee-jaegyeong.html</loc>
-    <lastmod>2026-05-21</lastmod>
+    <lastmod>2026-11-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://noahgroup.co.kr/authors/park-jeonghoon.html</loc>
-    <lastmod>2026-05-21</lastmod>
+    <lastmod>2026-11-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://noahgroup.co.kr/authors/lee-gaon.html</loc>
-    <lastmod>2026-05-21</lastmod>
+    <lastmod>2026-11-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://noahgroup.co.kr/authors/park-seojin.html</loc>
-    <lastmod>2026-05-21</lastmod>
+    <lastmod>2026-11-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://noahgroup.co.kr/authors/editorial-team.html</loc>
-    <lastmod>2026-05-21</lastmod>
+    <lastmod>2026-11-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://noahgroup.co.kr/articles/index-en.html</loc>
-    <lastmod>2026-05-21</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://noahgroup.co.kr/articles/index-en.html"/>
@@ -249,7 +249,7 @@
   </url>
   <url>
     <loc>https://noahgroup.co.kr/articles/korean-advertising-law-compliance.html</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://noahgroup.co.kr/articles/korean-advertising-law-compliance.html"/>
@@ -281,7 +281,7 @@
   </url>
   <url>
     <loc>https://noahgroup.co.kr/articles/how-to-advertise-in-korea-2026.html</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-11-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://noahgroup.co.kr/articles/how-to-advertise-in-korea-2026.html"/>
@@ -289,7 +289,7 @@
   </url>
   <url>
     <loc>https://noahgroup.co.kr/articles/korean-consumer-behavior-cultural.html</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://noahgroup.co.kr/articles/korean-consumer-behavior-cultural.html"/>
@@ -297,7 +297,7 @@
   </url>
   <url>
     <loc>https://noahgroup.co.kr/articles/index-zh.html</loc>
-    <lastmod>2026-05-21</lastmod>
+    <lastmod>2026-11-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://noahgroup.co.kr/articles/index-zh.html"/>
@@ -319,46 +319,46 @@
   </url>
   <url>
     <loc>https://noahgroup.co.kr/articles/coupang-smartstore-china-cross-border.html</loc>
-    <lastmod>2026-10-21</lastmod>
+    <lastmod>2026-11-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://noahgroup.co.kr/articles/coupang-smartstore-china-cross-border.html"/>
   </url>
   <url>
     <loc>https://noahgroup.co.kr/articles/korea-ad-compliance-chinese-sellers.html</loc>
-    <lastmod>2026-10-21</lastmod>
+    <lastmod>2026-11-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://noahgroup.co.kr/articles/korea-ad-compliance-chinese-sellers.html"/>
   </url>
   <url>
     <loc>https://noahgroup.co.kr/articles/kakaotalk-xiaohongshu-bridge-marketing.html</loc>
-    <lastmod>2026-10-21</lastmod>
+    <lastmod>2026-11-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://noahgroup.co.kr/articles/kakaotalk-xiaohongshu-bridge-marketing.html"/>
   </url>
   <url>
     <loc>https://noahgroup.co.kr/authors/lee-hyunwoo.html</loc>
-    <lastmod>2026-09-14</lastmod>
+    <lastmod>2026-11-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://noahgroup.co.kr/authors/kim-sungho.html</loc>
-    <lastmod>2026-09-14</lastmod>
+    <lastmod>2026-11-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://noahgroup.co.kr/authors/han-jiyoon.html</loc>
-    <lastmod>2026-09-14</lastmod>
+    <lastmod>2026-11-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://noahgroup.co.kr/authors/choi-daehyun.html</loc>
-    <lastmod>2026-09-14</lastmod>
+    <lastmod>2026-11-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
