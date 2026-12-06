@@ -160,6 +160,14 @@
     "camping-marketing",
     "wedding-studio-marketing"
    ]
+  },
+  {
+   "date": "2026-12-06",
+   "slugs": [
+    "kids-cafe-marketing",
+    "home-care-center-marketing",
+    "optician-marketing"
+   ]
   }
  ],
  "published": {
@@ -242,7 +250,10 @@
   "car-wash-marketing": "2026-12-04",
   "used-car-dealer-marketing": "2026-12-05",
   "camping-marketing": "2026-12-05",
-  "wedding-studio-marketing": "2026-12-05"
+  "wedding-studio-marketing": "2026-12-05",
+  "kids-cafe-marketing": "2026-12-06",
+  "home-care-center-marketing": "2026-12-06",
+  "optician-marketing": "2026-12-06"
  },
  "rewrite_batches": [
   {
