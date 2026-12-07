@@ -2286,5 +2286,29 @@
 "pub": "2026-12-06",
 "mod": "2026-12-06",
 "faq": 3
+},
+{
+"url": "column/kakao-map-register.html",
+"title": "카카오맵 장소 등록 — 가게 정보를 올리고 고치는 법",
+"lang": "ko",
+"pub": "2026-12-07",
+"mod": "2026-12-07",
+"faq": 3
+},
+{
+"url": "column/google-review-reply.html",
+"title": "구글 리뷰 관리 — 답글·신고·리뷰 요청의 기준",
+"lang": "ko",
+"pub": "2026-12-07",
+"mod": "2026-12-07",
+"faq": 3
+},
+{
+"url": "column/delivery-app-review.html",
+"title": "배달앱 리뷰 관리 — 별점보다 먼저 볼 답글과 정책",
+"lang": "ko",
+"pub": "2026-12-07",
+"mod": "2026-12-07",
+"faq": 3
 }
 ]

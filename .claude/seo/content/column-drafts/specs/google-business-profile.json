@@ -103,7 +103,9 @@
   "place-review.html",
   "../guide/naver-place-link.html",
   "../guide/brand-search-visibility.html",
-  "../articles/naver-vs-google-korea-search.html"
+  "../articles/naver-vs-google-korea-search.html",
+  "kakao-map-register.html",
+  "google-review-reply.html"
  ],
  "sources": [
   {
