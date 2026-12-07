@@ -35,6 +35,7 @@ if not todo:
     again = [s for s in list(sched['published']) + list(rw) if s not in rslugs]
     if again: run(D + 'build_columns.py', *again)
     run(ROOT + '.claude/seo/build_llms.py')
+    run(D + 'build_admin.py')   # 관리 화면(admin/) 데이터
     left = sum(1 for x in sched.get('rewrite_batches', []) for s in x['slugs'] if s not in rw)
     print(f'재작성 발행 {len(rslugs)}편 ({rb["date"]} 묶음) · 다시 빌드 {len(again)}편 · 남은 재작성 {left}편')
     sys.exit(0)
@@ -53,5 +54,6 @@ json.dump(sched, open(D + 'schedule.json', 'w', encoding='utf-8'), ensure_ascii=
 again = [s for s in sched['published'] if s not in slugs] + list(sched.get('rewritten', {}))
 if again: run(D + 'build_columns.py', *again)
 run(ROOT + '.claude/seo/build_llms.py')
+run(D + 'build_admin.py')   # 관리 화면(admin/) 데이터
 left = sum(1 for x in sched['batches'] for s in x['slugs'] if s not in sched['published'])
 print(f'발행 {len(slugs)}편 ({b["date"]} 묶음) · 다시 빌드 {len(again)}편 · 남은 새 글 {left}편')

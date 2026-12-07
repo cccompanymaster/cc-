@@ -40,6 +40,7 @@
 # 기본: 모든 크롤러 허용
 User-agent: *
 Allow: /
+Disallow: /admin/
 Disallow: /apps-script/
 Disallow: /backend/
 Disallow: /tmp/
@@ -48,10 +49,12 @@ Disallow: /*.log$
 # Google 검색
 User-agent: Googlebot
 Allow: /
+Disallow: /admin/
 
 # Google 이미지 검색 (OG 이미지 색인)
 User-agent: Googlebot-Image
 Allow: /
+Disallow: /admin/
 Allow: /*.svg$
 Allow: /*.png$
 Allow: /*.jpg$
@@ -60,55 +63,70 @@ Allow: /*.webp$
 # 네이버 검색 (Yeti) — 국내 SEO 핵심
 User-agent: Yeti
 Allow: /
+Disallow: /admin/
 Crawl-delay: 1
 
 # Bing
 User-agent: Bingbot
 Allow: /
+Disallow: /admin/
 
 # Daum
 User-agent: Daumoa
 Allow: /
+Disallow: /admin/
 
 # 생성형 AI 크롤러 정책 — 학습·검색 색인·실시간 열람 3용도 모두 허용 (인용 유입이 목표)
 # 학습용
 User-agent: GPTBot
 Allow: /
+Disallow: /admin/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /admin/
 
 User-agent: anthropic-ai
 Allow: /
+Disallow: /admin/
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /admin/
 
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /admin/
 
 User-agent: CCBot
 Allow: /
+Disallow: /admin/
 
 # AI 검색 색인용
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /admin/
 
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /admin/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /admin/
 
 # 사용자 질문 시 실시간 열람용
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /admin/
 
 User-agent: Claude-User
 Allow: /
+Disallow: /admin/
 
 User-agent: Perplexity-User
 Allow: /
+Disallow: /admin/
 
 # AI 안내서: https://noahgroup.co.kr/llms.txt · 전체 목록: https://noahgroup.co.kr/llms-full.txt
 

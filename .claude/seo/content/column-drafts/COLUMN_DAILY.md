@@ -34,10 +34,15 @@
 4. 점검: `python3 check_site.py <오늘 slug 3개>` (끊긴 링크 0·LD 오류 0·FAQ 화면=LD) 통과,
    저장소 루트에서 `python3 -m http.server 8796 --bind 127.0.0.1`(백그라운드) 띄우고 `node overflow.js column/<slug>.html …` — 360px 넘침 0. 서버는 끝나면 끈다.
 5. `queue.json` 해당 항목 status를 `발행 YYYY-MM-DD`로.
-6. 이 작업으로 바뀐 파일만 커밋. 메시지 끝에 세션 지시대로 Co-Authored-By·Claude-Session 두 줄. push(네트워크 오류면 2·4·8·16초 간격 최대 4번).
+6. 이 작업으로 바뀐 파일만 커밋. `admin/data/`(관리 화면 데이터 — publish_day가 `build_admin.py`로 새로 만든다)도 함께 커밋한다. 메시지 끝에 세션 지시대로 Co-Authored-By·Claude-Session 두 줄. push(네트워크 오류면 2·4·8·16초 간격 최대 4번).
 7. 배포 확인: `gh api "repos/cccompanymaster/cc-/actions/runs?head_sha=<sha>"`의 Auto-deploy 성공, sync 작업 로그에서 IndexNow(빙·네이버) 200, `gh api repos/cccompanymaster/cc-/contents/column/<slug>.html?ref=gh-pages`로 새 글 반영 확인.
 - 어느 단계든 끝내 실패하면 올리지 말고 이유를 보고한다.
 
 ## 6. 보고 (한국어, 짧게)
 - 오늘 3편 제목과 주소(https://noahgroup.co.kr/column/<slug>.html), 확인한 주요 출처, 보류한 주제와 이유, 남은 대기 주제 수, 문제가 있었다면 그 내용.
 - 대기가 3개 이하로 남으면 다음 주제 후보 10~15개를 queue.json에 '제안'으로 적어 두고 대표님 확인을 요청한다(확인 전에는 쓰지 않는다).
+
+## 관리 화면 (2026-12-07 대표님 지시)
+- https://noahgroup.co.kr/admin/ — 발행 일정(대기 주제를 위에서부터 하루 3편씩 배정), 원고 전문(specs/·rewrite/), 보류·제안. 검색 차단(noindex·robots).
+- 데이터는 `build_admin.py`가 queue.json·schedule.json·원고 JSON에서 만든다. 대기열을 손으로 고친 날은 `python3 build_admin.py`를 따로 실행해 함께 커밋한다.
+- 12월은 12/31까지 하루 3편이 대기열에 채워져 있고(예비 6개는 1월 1~2일), 보류가 생기면 다음 주제가 앞당겨진다.
