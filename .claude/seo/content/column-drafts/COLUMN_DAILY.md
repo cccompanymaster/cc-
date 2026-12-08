@@ -33,7 +33,7 @@
    - 다시 빌드한 기존 칼럼의 diff가 링크·목록 말고 다른 곳(스크립트·head)을 바꾸면 template.html이 낡은 것이다 — 고치고 다시 빌드한다(11/26: attrib.js 누락을 template에 반영함).
 4. 점검: `python3 check_site.py <오늘 slug 3개>` (끊긴 링크 0·LD 오류 0·FAQ 화면=LD) 통과,
    저장소 루트에서 `python3 -m http.server 8796 --bind 127.0.0.1`(백그라운드) 띄우고 `node overflow.js column/<slug>.html …` — 360px 넘침 0. 서버는 끝나면 끈다.
-5. `queue.json` 해당 항목 status를 `발행 YYYY-MM-DD`로.
+5. `queue.json` 해당 항목 status를 `발행 YYYY-MM-DD`로 바꾼 뒤 `python3 build_admin.py`를 한 번 더 실행한다(관리 화면에 오늘 발행이 '발행 완료'로 보이게).
 6. 이 작업으로 바뀐 파일만 커밋. `admin/data/`(관리 화면 데이터 — publish_day가 `build_admin.py`로 새로 만든다)도 함께 커밋한다. 메시지 끝에 세션 지시대로 Co-Authored-By·Claude-Session 두 줄. push(네트워크 오류면 2·4·8·16초 간격 최대 4번).
 7. 배포 확인: `gh api "repos/cccompanymaster/cc-/actions/runs?head_sha=<sha>"`의 Auto-deploy 성공, sync 작업 로그에서 IndexNow(빙·네이버) 200, `gh api repos/cccompanymaster/cc-/contents/column/<slug>.html?ref=gh-pages`로 새 글 반영 확인.
 - 어느 단계든 끝내 실패하면 올리지 말고 이유를 보고한다.

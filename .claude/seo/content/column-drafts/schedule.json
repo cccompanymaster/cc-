@@ -176,6 +176,14 @@
     "google-review-reply",
     "delivery-app-review"
    ]
+  },
+  {
+   "date": "2026-12-08",
+   "slugs": [
+    "soomgo-pro-profile",
+    "craft-class-marketing",
+    "taekwondo-marketing"
+   ]
   }
  ],
  "published": {
@@ -264,7 +272,10 @@
   "optician-marketing": "2026-12-06",
   "kakao-map-register": "2026-12-07",
   "google-review-reply": "2026-12-07",
-  "delivery-app-review": "2026-12-07"
+  "delivery-app-review": "2026-12-07",
+  "soomgo-pro-profile": "2026-12-08",
+  "craft-class-marketing": "2026-12-08",
+  "taekwondo-marketing": "2026-12-08"
  },
  "rewrite_batches": [
   {
