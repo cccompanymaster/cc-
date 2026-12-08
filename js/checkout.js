@@ -250,6 +250,7 @@ form.addEventListener('submit', async (e) => {
         type: 'nicepay-prepare',
         product: cur, option: q.o.key, qty: q.qty, extras: q.extras, method,
         buyer: { name, phone, email, memo },
+        email,   // 서버 횟수 제한(fingerprint_)은 최상위 email로 센다 — 없으면 모든 결제가 한 칸에서 세어져 50번이면 그날 결제가 전부 막힌다
         agree: { privacy: true, refund: true, order: true },
         testToken: mode === 'sandbox' ? testToken() : '',
         origin: location.origin,

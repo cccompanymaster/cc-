@@ -34,8 +34,8 @@ const S = {
     { t: 'check', n: 'cat', l: '인플루언서 카테고리 지정 (+20,000원)', more: { t: 'text', n: 'catName', l: '원하는 카테고리', max: 100, ph: '예: 푸드, 뷰티, 육아' } }] },
   'neighbor': { title: '블로그 이웃 늘리기', f: [
     { t: 'text', n: 'blogId', l: '네이버 아이디', req: 1, max: 100 },
-    { t: 'password', n: 'blogPw', l: '비밀번호', req: 1, max: 100 },
-    { t: 'note', l: '작업은 10:00~22:00 사이에 진행합니다. 이 시간에는 로그인 알림이 올 수 있습니다. 작업이 끝나면 비밀번호를 바꿔 주세요.' }] },
+    // 비밀번호는 받지 않는다(2026-12-08 보안 점검) — 주문서 내용은 문의 시트·알림 메일에 그대로 남는다. 작업 전에 전화로 따로 확인.
+    { t: 'note', l: '비밀번호는 주문서에 적지 않습니다. 작업 전에 담당자가 전화로 따로 확인합니다. 작업은 10:00~22:00 사이에 진행하며, 이 시간에는 로그인 알림이 올 수 있습니다. 작업이 끝나면 비밀번호를 바꿔 주세요.' }] },
   'write': { title: '블로그용 원고 작성', f: [QTY, KW, ...BIZ,
     { t: 'textarea', n: 'direction', l: '포스팅 방향 요청사항', max: 400, rows: 3 },
     { t: 'radio', n: 'photo', l: '사진 자료 여부', req: 1, o: ['있음', '없음'] }, FILES] },
@@ -83,7 +83,6 @@ function fieldHTML(f) {
   switch (f.t) {
     case 'note': return `<p class="of-note">${esc(f.l)}</p>`;
     case 'number': return `<div class="form-field"><label for="${id}">${f.l}${star(f)}</label><input type="number" id="${id}" name="${f.n}" min="1" step="1" value="1" inputmode="numeric"></div>`;
-    case 'password': return `<div class="form-field"><label for="${id}">${f.l}${star(f)}</label><input type="password" id="${id}" name="${f.n}" autocomplete="new-password"${ml}></div>`;
     case 'text': return `<div class="form-field"><label for="${id}">${f.l}${star(f)}</label><input type="text" id="${id}" name="${f.n}"${ml}${ph}></div>`;
     case 'textarea': return `<div class="form-field"><label for="${id}">${f.l}${star(f)}</label><textarea id="${id}" name="${f.n}" rows="${f.rows || 4}"${ml}${ph}></textarea>${counter(f)}</div>`;
     case 'select': return `<div class="form-field"><label for="${id}">${f.l}${star(f)}</label><select id="${id}" name="${f.n}"><option value="">선택해 주세요</option>${f.o.map((o) => `<option>${esc(o)}</option>`).join('')}</select></div>`;
@@ -148,6 +147,8 @@ function loadZip() {
   return new Promise((res, rej) => {
     const s = document.createElement('script');
     s.src = 'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js';
+    s.integrity = 'sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG';   // CDN 파일이 바뀌면 실행하지 않는다
+    s.crossOrigin = 'anonymous';
     s.onload = () => (window.JSZip ? res(window.JSZip) : rej(new Error('jszip')));
     s.onerror = rej;
     document.head.appendChild(s);
