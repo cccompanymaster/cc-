@@ -184,6 +184,14 @@
     "craft-class-marketing",
     "taekwondo-marketing"
    ]
+  },
+  {
+   "date": "2026-12-09",
+   "slugs": [
+    "obgyn-marketing",
+    "pub-marketing",
+    "pension-marketing"
+   ]
   }
  ],
  "published": {
@@ -275,7 +283,10 @@
   "delivery-app-review": "2026-12-07",
   "soomgo-pro-profile": "2026-12-08",
   "craft-class-marketing": "2026-12-08",
-  "taekwondo-marketing": "2026-12-08"
+  "taekwondo-marketing": "2026-12-08",
+  "obgyn-marketing": "2026-12-09",
+  "pub-marketing": "2026-12-09",
+  "pension-marketing": "2026-12-09"
  },
  "rewrite_batches": [
   {
