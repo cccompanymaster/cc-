@@ -1,7 +1,7 @@
 # 재작성 발행 등록 — 목록 카드 문구, 사이트맵 날짜, 피드 제목·설명, 인벤토리, 다른 페이지의 링크 문구(옛 제목 → 새 제목)
 # 사용: python3 register_rewrites.py --date YYYY-MM-DD --old old_titles.json slug ...
 import re, json, html, sys, os, glob
-D = os.path.dirname(os.path.abspath(__file__)) + '/'; ROOT = D.split('/.claude/')[0] + '/'
+D = os.path.dirname(os.path.abspath(__file__)).replace(os.sep, '/') + '/'; ROOT = D.split('/.claude/')[0] + '/'
 os.chdir(ROOT)
 argv = sys.argv[1:]
 DATE = argv[argv.index('--date') + 1]
@@ -12,7 +12,7 @@ specs = {s: json.load(open(D + f'rewrite/{s}.json', encoding='utf-8')) for s in 
 # 1) 목록 카드: 제목·요약만 교체
 idx = open('column/index.html', encoding='utf-8').read()
 for s, sp in specs.items():
-    idx, k = re.subn(r'(<a class="card" href="' + re.escape(s) + r'\.html" data-cat="[^"]+"><span class="cc">[^<]*</span><h2>)[^<]*(</h2><p>)[^<]*(</p></a>)',
+    idx, k = re.subn(r'(<a class="card" href="' + re.escape(s) + r'\.html" data-cat="[^"]+">(?:<img\b[^>]*>)?<span class="cc">[^<]*</span><h2>)[^<]*(</h2><p>)[^<]*(</p></a>)',
                      lambda m: m.group(1) + e(sp['title']) + m.group(2) + e(sp['lead'][:88]) + '…' + m.group(3), idx)
     assert k == 1, ('card', s, k)
 open('column/index.html', 'w', encoding='utf-8').write(idx)

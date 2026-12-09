@@ -1,0 +1,190 @@
+{
+  "default": "consultation",
+  "overrides": {
+    "homepage-blog": "editorial",
+    "security-check": "security",
+    "sns-account-security": "security",
+    "blog-image-copyright": "creative",
+    "web-accessibility-small-business": "web-mobile",
+    "ownership-transfer": "web-hosting",
+    "contact-form-spam": "security",
+    "customer-photo-permission": "creative",
+    "photo-zone-guide": "creative",
+    "photo-prepare": "creative",
+    "photo-studio-marketing": "creative",
+    "wedding-studio-marketing": "creative",
+    "search-engine-optimization": "analytics",
+    "homepage-prep-checklist": "web-design",
+    "homepage-in-7-days": "planning",
+    "production-period": "planning",
+    "sales-data-basics": "analytics",
+    "marketing-year-review": "analytics",
+    "marketing-report-review": "analytics",
+    "marketing-refund-policy": "legal",
+    "marketing-tax-invoice": "tax",
+    "store-relocation-notice": "storefront",
+    "store-opening-marketing-checklist": "storefront",
+    "skin-care-shop-marketing": "beauty",
+    "place-cover-photo-guide": "shop-marketing",
+    "menu-price-board-guide": "restaurant",
+    "homepage-cost": "web-budget",
+    "ad-sms-rules": "ads",
+    "kakao-map-register": "local-search",
+    "security": "security",
+    "blog-photo-guide": "creative",
+    "instagram-vs-homepage": "web-mobile",
+    "pet-grooming-marketing": "storefront",
+    "cafe-marketing-rules": "editorial",
+    "ad-agency-fee-guide": "consultation",
+    "marketing-budget-plan": "web-budget",
+    "online-ad-company": "ads",
+    "website-privacy-policy": "legal"
+  },
+  "rules": [
+    [
+      "local-search",
+      "^(gangnam|seoul|busan-homepage|daegu|incheon|daejeon|gwangju|suwon|jeju|gyeonggi)-?(homepage)?$"
+    ],
+    [
+      "hospital",
+      "obgyn|hospital|plastic-surgery|oriental-clinic|dermatolog|medical|dental|orthopedic|ophthalm|internal-medicine|pharmacy|pediatric|psychiatr|ent-clinic|vet-marketing|home-care-center|optician"
+    ],
+    [
+      "fitness",
+      "pilates|gym-|taekwondo"
+    ],
+    [
+      "beauty",
+      "hair-salon|skincare|skin-care|nail-shop|pet-grooming"
+    ],
+    [
+      "training",
+      "academy|marketing-lecture|study-cafe|craft-class"
+    ],
+    [
+      "legal",
+      "legal|lawyer|law-firm|lawfirm|judicial|attorney|scrivener|trademark|business-info-law|terms-of-service|disclosure|penalty|copyright-warning|privacy-policy"
+    ],
+    [
+      "tax",
+      "accountant|income-tax|tax-invoice|사업자세금"
+    ],
+    [
+      "car-service",
+      "car-repair|car-wash"
+    ],
+    [
+      "auto-showroom",
+      "used-car-dealer"
+    ],
+    [
+      "logistics",
+      "moving-company|customs-broker|delivery-logistics"
+    ],
+    [
+      "commerce",
+      "smartstore|shopping|shop-cost|coupang|product-detail|order-checklist|online-shop|mail-order"
+    ],
+    [
+      "shop-marketing",
+      "bakery|tasting-event|new-menu|menu-optimization|blog-photo|food-biz"
+    ],
+    [
+      "restaurant",
+      "restaurant|matjip|cafe-homepage|pub-marketing|menu-price|cafe-marketing$"
+    ],
+    [
+      "fitness",
+      "fitness"
+    ],
+    [
+      "reviews",
+      "review-reply|place-review|customer-review|review-event|honest-review|google-review|feedback|loyalty-program|experience-vs|fake-review|review-edit|inquiry-response|regulars|no-show"
+    ],
+    [
+      "local-search",
+      "kakao-?map|place-|naver-place|naver-map|smartplace|smart-place|local-seo|local-ad|google-business|daangn|danggeun"
+    ],
+    [
+      "social-video",
+      "instagram|youtube|clip-|reels|tiktok|shortform|influencer|shopping-live|video-|threads-|sns-|naver-band|kakao-channel"
+    ],
+    [
+      "security",
+      "security|account-security|privacy|spam|backup|ssl-|avoid-scam"
+    ],
+    [
+      "web-hosting",
+      "hosting|domain|migration|www-not-working|robots-txt|sitemap|ownership-transfer"
+    ],
+    [
+      "web-mobile",
+      "mobile|responsive|form-design|accessibility|speed-optimize|kakao-share|booking-system|qr-code|homepage-popup|conversion-rate"
+    ],
+    [
+      "creative",
+      "color|font|logo-|reference|photo-|image-|design-trend|store-brand|flyer-banner|studio-marketing|interior-|architect|brand-connect"
+    ],
+    [
+      "analytics",
+      "volume|metrics|utm-|g[a4]4|analysis|data-basics|report-review|ranking|keyword|search-console|naver-advisor|bing-webmaster|seo|review-honest|blog-index|blog-omission|dwell-time|exposure-check|연말결산"
+    ],
+    [
+      "web-budget",
+      "homepage-cost|homepage-quote|cheap-homepage|landing-cost|maintenance-cost|renewal-cost|price-table|gov-support|homepage-200k|budget-plan|price-increase"
+    ],
+    [
+      "web-design",
+      "homepage|template|wireframe|agency-vs|wordpress|imweb|wix-|cafe24|nocode|essential-pages|production-|prepare-materials|how-to-make|landing-page"
+    ],
+    [
+      "ads",
+      "ads?-|powerlink|gfa-|power-content|retargeting|campaign|광고비|top-exposure|autocomplete|promotion|press-release-cost"
+    ],
+    [
+      "planning",
+      "calendar|plan-|planning|preparation|schedule|operating-hours|holiday-hours|year-review|year-end|off-season|relocation|store-opening|renewal-timing"
+    ],
+    [
+      "editorial",
+      "blog|content|writing|press-|copywriting|owner-interview|article|ai-search|marketing-rules|reporter|viral-|mom-cafe|experience-|adpost"
+    ],
+    [
+      "consultation",
+      "business|agency|contract|insurance|consult|appraiser|scam|fee-|partnership|administrative|marketing-refund|consulting"
+    ],
+    [
+      "storefront",
+      "shop|store|cleaning|pension|camping|flower|kiosk|bizprofile|soomgo|업종"
+    ]
+  ],
+  "alt": {
+    "web-design": "화면 설계안과 모니터를 함께 검토하는 제작자들",
+    "shop-marketing": "매장 진열대의 빵을 스마트폰으로 촬영하는 운영자",
+    "analytics": "방문 추이 그래프와 메모를 대조하는 운영자",
+    "local-search": "상점가에서 스마트폰 지도로 위치를 확인하는 모습",
+    "editorial": "노트북과 카메라를 놓고 글의 구성을 준비하는 책상",
+    "consultation": "사업 제안서를 펼쳐 놓고 상담하는 모습",
+    "commerce": "온라인 주문 상품을 포장하는 소규모 매장",
+    "hospital": "동네 의원의 접수대와 진료 대기 공간",
+    "training": "교실에서 수업 자료를 살펴보는 강사",
+    "restaurant": "영업 전에 테이블을 준비하는 식당",
+    "web-mobile": "스마트폰과 노트북에서 같은 페이지를 확인하는 모습",
+    "web-hosting": "서버 장비의 연결 상태를 확인하는 모습",
+    "web-budget": "화면 설계안과 견적 자료를 함께 펼쳐 둔 작업대",
+    "storefront": "동네 상점의 문을 열고 영업을 준비하는 모습",
+    "social-video": "삼각대에 고정한 스마트폰으로 상품을 촬영하는 모습",
+    "tax": "장부와 계산기 옆에서 영수증을 정리하는 모습",
+    "security": "노트북에 보안 키를 연결하는 모습",
+    "creative": "카메라와 색상 견본이 놓인 디자인 작업대",
+    "fitness": "운동 기구가 정돈된 실내 운동 스튜디오",
+    "beauty": "미용실에서 가위와 빗을 준비하는 모습",
+    "legal": "상담실에서 계약 문서를 검토하는 모습",
+    "logistics": "운송 차량 옆에서 상자를 옮기는 모습",
+    "reviews": "영업을 마친 뒤 고객 메시지를 확인하는 점주",
+    "ads": "광고 시안과 캠페인 분석 화면을 함께 살펴보는 모습",
+    "planning": "매장 운영 일정을 달력에 정리하는 모습",
+    "car-service": "정비소에서 타이어 상태를 확인하는 정비사",
+    "auto-showroom": "자동차 인도 공간에 나란히 주차된 승용차"
+  }
+}

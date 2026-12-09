@@ -1,7 +1,7 @@
 # 사이트 점검 — 끊긴 내부 링크, JSON-LD 파싱 오류, 한 페이지에 FAQPage 여러 개, (선택) 칼럼 FAQ 화면 = FAQPage LD
 # 사용: python3 check_site.py [칼럼slug ...]   — slug를 주면 그 칼럼의 FAQ 화면과 LD가 글자까지 같은지도 본다
 import os, re, json, html, sys
-D = os.path.dirname(os.path.abspath(__file__)) + '/'
+D = os.path.dirname(os.path.abspath(__file__)).replace(os.sep, '/') + '/'
 ROOT = D.split('/.claude/')[0]
 os.chdir(ROOT)
 pages = []

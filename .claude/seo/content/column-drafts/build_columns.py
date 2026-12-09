@@ -1,7 +1,8 @@
 # 새 칼럼 생성기 — column/blog-ad-cost.html의 틀(상단바·스타일·CTA·허브·푸터)에 specs/<slug>.json 원고를 넣는다
 # 사용: python3 build_columns.py slug1 slug2 ...  (인자 없으면 specs 전체) / --out DIR 로 저장 위치 변경
 import re, json, html, sys, os, glob
-D = os.path.dirname(os.path.abspath(__file__)) + '/'
+from column_photos import illustrate_article
+D = os.path.dirname(os.path.abspath(__file__)).replace(os.sep, '/') + '/'
 ROOT = D.split('/.claude/')[0] + '/' if '/.claude/' in D else '/home/user/cc-/'
 CAT = {'ad': '광고 플랫폼', 'expo': '상위노출', 'blog': '블로그 운영', 'industry': '업종별 마케팅', 'pro': '전문직 마케팅',
        'medical': '병원·의료', 'job': '블로그 부업', 'viral': '바이럴·에이전시', 'exp': '체험단'}
@@ -114,7 +115,7 @@ def build(sp, links, pub, mod=None):
     out = sub1(out, r'<div class="rel"><h2>함께 읽으면 좋은 글</h2>.*?</div>', rel)
     # 하단 '노아 핵심 가이드' 링크 문구도 지금 제목으로 (재작성으로 제목이 바뀌어도 틀이 옛 제목을 들고 있지 않게)
     out = re.sub(r'<div class="rel hub">.*?</div>', lambda m: re.sub(r'<a href="([^"]+)">[^<]*</a>', lambda a: f'<a href="{a.group(1)}">{esc(links.get(a.group(1), html.unescape(re.sub("<[^>]+>", "", a.group(0)))))}</a>', m.group(0)), out, count=1, flags=re.S)
-    return out
+    return illustrate_article(out, sp["slug"])
 
 if __name__ == '__main__':
     # 사용: build_columns.py --date YYYY-MM-DD slug ...  (발행일은 schedule.json 기록 우선, 재작성 글은 원래 발행일 + 수정일)

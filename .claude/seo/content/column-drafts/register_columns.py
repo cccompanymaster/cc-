@@ -1,6 +1,7 @@
 # 발행 등록 — 목록 카드·편수, 사이트맵, 피드, 인벤토리, 기존 칼럼 역링크. 사용: python3 register_columns.py slug ...
 import re, json, html, sys, os, glob, collections
-D = os.path.dirname(os.path.abspath(__file__)) + '/'; ROOT = D.split('/.claude/')[0] + '/' if '/.claude/' in D else '/home/user/cc-/'
+from column_photos import thumbnail
+D = os.path.dirname(os.path.abspath(__file__)).replace(os.sep, '/') + '/'; ROOT = D.split('/.claude/')[0] + '/' if '/.claude/' in D else '/home/user/cc-/'
 os.chdir(ROOT)
 CAT = {'ad': '광고 플랫폼', 'expo': '상위노출', 'blog': '블로그 운영', 'industry': '업종별 마케팅', 'pro': '전문직 마케팅',
        'medical': '병원·의료', 'job': '블로그 부업', 'viral': '바이럴·에이전시', 'exp': '체험단'}
@@ -15,7 +16,7 @@ e = lambda s: html.escape(s, quote=False)
 # 1) 목록 카드(최신 글 앞) + 편수
 idx = open('column/index.html', encoding='utf-8').read()
 new = [sp for sp in specs if f'href="{sp["slug"]}.html"' not in idx]
-cards = ''.join(f'<a class="card" href="{sp["slug"]}.html" data-cat="{sp["cat"]}"><span class="cc">#{CAT[sp["cat"]]}</span><h2>{e(sp["title"])}</h2><p>{e(sp["lead"][:88])}…</p></a>\n' for sp in new)
+cards = ''.join(f'<a class="card" href="{sp["slug"]}.html" data-cat="{sp["cat"]}">{thumbnail(sp["slug"])}<span class="cc">#{CAT[sp["cat"]]}</span><h2>{e(sp["title"])}</h2><p>{e(sp["lead"][:88])}…</p></a>\n' for sp in new)
 i = idx.index('<a class="card"'); idx = idx[:i] + cards + idx[i:]
 total = len(re.findall(r'<a class="card" ', idx))
 idx = re.sub(r'\d+편(?=[.\"<])', f'{total}편', idx)
