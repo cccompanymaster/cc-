@@ -114,10 +114,10 @@
     {
       "key": "homepage", "card": "p-homepage", "svc": "homepage",
       "name": "템플릿형 홈페이지 제작", "goods": "템플릿형 홈페이지",
-      "priceNote": "2026-12-05 대표님 지시: 사이트 가격 149,000원(VAT 포함). 크몽은 199,000원 그대로라 sameAsKmong=false(결제창·안내문의 '크몽과 같은 가격'에서 뺌)", "sameAsKmong": false,
+      "priceNote": "사이트 공급가 149,000원, 부가세 14,900원, 결제액 163,900원. 크몽은 199,000원 그대로라 sameAsKmong=false(결제창·안내문의 '크몽과 같은 가격'에서 뺌)", "sameAsKmong": false,
       "kmong": 772455, "unit": "개", "maxQty": 1,
       "options": [
-        {"key": "single", "label": "단일 상품", "price": 149000, "summary": "제작 일체(위 포함 항목 전체) · 시안 2개", "detail": "퀄리티형 홈페이지 · 시안 2개 · 상업적 이용 가능", "days": 7, "revisions": "5회"}
+        {"key": "single", "label": "단일 상품", "supply": 149000, "price": 163900, "summary": "제작 일체(위 포함 항목 전체) · 시안 2개", "detail": "퀄리티형 홈페이지 · 시안 2개 · 상업적 이용 가능", "days": 7, "revisions": "5회"}
       ],
       "extras": []
     }
