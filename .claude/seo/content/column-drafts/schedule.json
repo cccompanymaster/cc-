@@ -192,6 +192,14 @@
     "pub-marketing",
     "pension-marketing"
    ]
+  },
+  {
+   "date": "2026-12-10",
+   "slugs": [
+    "rental-car-marketing",
+    "english-academy-marketing",
+    "sms-marketing-rules"
+   ]
   }
  ],
  "published": {
@@ -286,7 +294,10 @@
   "taekwondo-marketing": "2026-12-08",
   "obgyn-marketing": "2026-12-09",
   "pub-marketing": "2026-12-09",
-  "pension-marketing": "2026-12-09"
+  "pension-marketing": "2026-12-09",
+  "rental-car-marketing": "2026-12-10",
+  "english-academy-marketing": "2026-12-10",
+  "sms-marketing-rules": "2026-12-10"
  },
  "rewrite_batches": [
   {
