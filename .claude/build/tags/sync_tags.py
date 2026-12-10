@@ -6,6 +6,7 @@
 ID가 빈 도구는 아무것도 추가하지 않습니다. GA4(G-9J2V6KLGLG)는 각 페이지 <head>에 직접 들어 있어 항상 켜짐으로 봅니다.
 """
 import glob
+import hashlib
 import os
 import re
 import sys
@@ -93,12 +94,20 @@ def render():
     ids = read_ids()
     on = [k for k in TOOLS if ids.get(k)]
     out = {}
-    for path in glob.glob(os.path.join(ROOT, '*.html')) + glob.glob(os.path.join(ROOT, '*', '*.html')):
-        if os.sep + 'templates' + os.sep in path:
+    versions = {}
+    for name in ('track', 'attrib', 'order'):
+        with open(os.path.join(ROOT, 'js', name + '.js'), 'rb') as src:
+            versions[name] = hashlib.sha256(src.read().replace(b'\r\n', b'\n')).hexdigest()[:12]
+    pages = glob.glob(os.path.join(ROOT, '*.html')) + glob.glob(os.path.join(ROOT, '*', '*.html'))
+    pages.append(os.path.join(ROOT, '.claude', 'seo', 'content', 'column-drafts', 'template.html'))
+    for path in pages:
+        if os.sep + 'templates' + os.sep in path and os.path.basename(path) != 'index.html':
             continue
         text = open(path, encoding='utf-8').read()
+        new = re.sub(r'(src="(?:[./]*js/)(track|attrib|order)\.js)(?:\?v=[a-f0-9]+)?(")',
+                     lambda m: m[1] + '?v=' + versions[m[2]] + m[3], text)
         new = re.sub(r'(<meta http-equiv="Content-Security-Policy" content=")([^"]*)(")',
-                     lambda m: m.group(1) + fix_csp(m.group(2), on) + m.group(3), text)
+                     lambda m: m[1] + fix_csp(m[2], on) + m[3], new)
         if new != text:
             out[path] = new
     text = out.get(PRIVACY) or open(PRIVACY, encoding='utf-8').read()
