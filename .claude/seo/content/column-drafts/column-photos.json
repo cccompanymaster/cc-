@@ -2,6 +2,8 @@
   "default": "consultation",
   "overrides": {
     "homepage-blog": "editorial",
+    "rental-car-marketing": "auto-showroom",
+    "sms-marketing-rules": "ads",
     "security-check": "security",
     "sns-account-security": "security",
     "blog-image-copyright": "creative",
