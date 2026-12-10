@@ -12,12 +12,10 @@
     karrot: '', // 당근 전환 추적 코드 ID
     clarity: '' // Microsoft Clarity 프로젝트 ID
   };
-  // A public ID enables the choice, never consent. Reload after a choice so
-  // third-party scripts from the previous page cannot continue after withdrawal.
+  // 철회할 때만 이전 SDK를 종료하기 위해 새로고침합니다. 첫 선택은 현재 페이지에서 적용합니다.
   var adConsentKey = 'cc_ad_measure_v1', adChoice = '', adNames = ['naver', 'meta', 'kakao', 'karrot'];
   try { adChoice = localStorage.getItem(adConsentKey) || ''; } catch (_) {}
   var hasAdProvider = adNames.some(function(k) { return Boolean(TAG_IDS[k]); });
-  if (adChoice !== 'yes') adNames.forEach(function(k) { TAG_IDS[k] = ''; });
   function showAdChoice() {
     var privacy = /\/privacy(?:\.html|\/)?$/.test(location.pathname);
     if ((!hasAdProvider || adChoice) && !privacy) return;
@@ -29,11 +27,22 @@
     panel.appendChild(p);
     if (hasAdProvider) [['yes','광고 측정 허용'],['no','광고 측정 거절']].forEach(function(item) {
       var b = document.createElement('button'); b.type='button'; b.textContent=item[1]; b.disabled=adChoice===item[0];
-      b.onclick=function(){ try {localStorage.setItem(adConsentKey,item[0]); location.reload();} catch (_) {p.textContent='선택을 저장하지 못했습니다. 광고 측정은 기본적으로 꺼져 있습니다.';} };
+      b.onclick = function () {
+        try { localStorage.setItem(adConsentKey, item[0]); }
+        catch (_) { p.textContent = '선택을 저장하지 못했습니다. 브라우저의 저장 설정을 확인해 주세요.'; return; }
+        var withdraw = adChoice === 'yes' && item[0] === 'no';
+        adChoice = item[0];
+        if (withdraw) { location.reload(); return; }
+        panel.remove();
+        startAds();
+        if (privacy) showAdChoice();
+      };
       panel.appendChild(b);
     });
-    var style = document.createElement('link');
-    style.rel = 'stylesheet'; style.href = '/css/ad-choice.css'; document.head.appendChild(style);
+    if (!document.getElementById('cc-ad-choice-style')) {
+      var style = document.createElement('link'); style.id = 'cc-ad-choice-style';
+      style.rel = 'stylesheet'; style.href = '/css/ad-choice.css'; document.head.appendChild(style);
+    }
     var policy = document.createElement('a'); policy.href = '/privacy.html'; policy.textContent = '개인정보처리방침';
     if (!privacy) panel.appendChild(policy);
     panel.className = privacy ? 'ad-choice-settings' : 'ad-choice-banner';
@@ -57,34 +66,40 @@
   function safely(run) { try { run(); } catch (e) { /* 태그 오류가 페이지를 멈추면 안 됨 */ } }
 
   var naverReady = false, naverQueue = [], kakaoQueue = [], karrotQueue = [];
-  if (TAG_IDS.naver) load('https://wcs.naver.net/wcslog.js', function () {
-    window.wcs_add = window.wcs_add || {};
-    window.wcs_add.wa = TAG_IDS.naver;
-    if (!window.wcs) return;
-    window.wcs.inflow('noahgroup.co.kr');
-    window.wcs_do();
-    naverReady = true;
-    while (naverQueue.length) window.wcs.trans(naverQueue.shift());
-  });
-  if (TAG_IDS.meta) {
-    var fbq = window.fbq = function () { fbq.callMethod ? fbq.callMethod.apply(fbq, arguments) : fbq.queue.push(arguments); };
-    if (!window._fbq) window._fbq = fbq;
-    fbq.push = fbq; fbq.loaded = true; fbq.version = '2.0'; fbq.queue = [];
-    fbq('init', TAG_IDS.meta);
-    fbq('track', 'PageView');
-    load('https://connect.facebook.net/en_US/fbevents.js');
+  var adsStarted = false;
+  function startAds() {
+    if (adChoice !== 'yes' || adsStarted) return;
+    adsStarted = true;
+    if (TAG_IDS.naver) load('https://wcs.naver.net/wcslog.js', function () {
+      window.wcs_add = window.wcs_add || {};
+      window.wcs_add.wa = TAG_IDS.naver;
+      if (!window.wcs) return;
+      window.wcs.inflow('noahgroup.co.kr');
+      window.wcs_do();
+      naverReady = true;
+      while (naverQueue.length) window.wcs.trans(naverQueue.shift());
+    });
+    if (TAG_IDS.meta) {
+      var fbq = window.fbq = function () { fbq.callMethod ? fbq.callMethod.apply(fbq, arguments) : fbq.queue.push(arguments); };
+      if (!window._fbq) window._fbq = fbq;
+      fbq.push = fbq; fbq.loaded = true; fbq.version = '2.0'; fbq.queue = [];
+      fbq('init', TAG_IDS.meta);
+      fbq('track', 'PageView');
+      load('https://connect.facebook.net/en_US/fbevents.js');
+    }
+    if (TAG_IDS.kakao) load('https://t1.daumcdn.net/kas/static/kp.js', function () {
+      if (!window.kakaoPixel) return;
+      window.kakaoPixel(TAG_IDS.kakao).pageView();
+      while (kakaoQueue.length) kakaoQueue.shift()();
+    });
+    if (TAG_IDS.karrot) load('https://karrot-pixel.business.daangn.com/0.2/karrot-pixel.umd.js', function () {
+      if (!window.karrotPixel) return;
+      window.karrotPixel.init(TAG_IDS.karrot);
+      window.karrotPixel.track('ViewPage');
+      while (karrotQueue.length) karrotQueue.shift()();
+    });
   }
-  if (TAG_IDS.kakao) load('https://t1.daumcdn.net/kas/static/kp.js', function () {
-    if (!window.kakaoPixel) return;
-    window.kakaoPixel(TAG_IDS.kakao).pageView();
-    while (kakaoQueue.length) kakaoQueue.shift()();
-  });
-  if (TAG_IDS.karrot) load('https://karrot-pixel.business.daangn.com/0.2/karrot-pixel.umd.js', function () {
-    if (!window.karrotPixel) return;
-    window.karrotPixel.init(TAG_IDS.karrot);
-    window.karrotPixel.track('ViewPage');
-    while (karrotQueue.length) karrotQueue.shift()();
-  });
+  startAds();
   if (TAG_IDS.clarity) {
     window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
     load('https://www.clarity.ms/tag/' + encodeURIComponent(TAG_IDS.clarity));
@@ -143,7 +158,7 @@
       safely(function () { countCompletion('purchase'); });
     }
     if (TAG_IDS.clarity && window.clarity) safely(function () { window.clarity('event', name); });
-    if (!map) return;
+    if (!map || adChoice !== 'yes') return;
     if (TAG_IDS.naver && map.naver) {
       var conv = { type: map.naver };
       if (map.naver === 'purchase') {
