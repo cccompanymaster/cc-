@@ -20,6 +20,7 @@ for p in sorted(pages):
     for u in re.findall(r'''(?:href|src)=["']([^"']*)["']''', t):
         u = html.unescape(u).split('#')[0].split('?')[0]
         if not u or re.match(r'^(https?:|//|mailto:|tel:|sms:|javascript:|data:|blob:)', u): continue
+        if u == '/admin/traffic/': continue  # Cloudflare Worker route
         f = '.' + u if u.startswith('/') else os.path.normpath(os.path.join(os.path.dirname(p), u))
         if u.endswith('/') or os.path.isdir(f): f = os.path.join(f, 'index.html')
         if not (os.path.exists(f) or os.path.exists(f + '.html')): broken.append((p, u))

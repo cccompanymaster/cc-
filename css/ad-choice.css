@@ -1,0 +1,6 @@
+#cc-ad-choice { padding: 16px 18px; color: #19212a; background: #fff; font: 14px/1.55 system-ui, sans-serif; text-align: left; border: 1px solid #d4d6d9; border-radius: 12px; }
+#cc-ad-choice.ad-choice-banner { position: fixed; right: 16px; bottom: max(82px, env(safe-area-inset-bottom)); z-index: 999; width: min(380px, calc(100vw - 32px)); box-shadow: 0 6px 28px #12182024; }
+#cc-ad-choice p { margin: 0 0 8px; color: inherit; }
+#cc-ad-choice button { margin: 3px 6px 2px 0; padding: 6px 10px; background: #fff; color: #17202b; border: 1px solid #67707a; border-radius: 6px; cursor: pointer; font: inherit; }
+#cc-ad-choice button:disabled { opacity: .65; cursor: default; }
+#cc-ad-choice a { display: inline-block; color: #344455; text-decoration: underline; font-size: 12px; }

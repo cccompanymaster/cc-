@@ -15,7 +15,7 @@
   <meta name="description" content="노아 스토어 결제 결과 안내 — 결제 완료·실패 여부와 다음 단계를 확인하세요.">
 <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net data:; img-src 'self' data: https:; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com https://wcs.naver.net https://ssl.pstatic.net/melona/libs/gfp-nac-module/synchronizer.js; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://cloudflareinsights.com https://wcs.naver.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net data:; img-src 'self' data: https: https://wcs.naver.com; object-src 'none'; base-uri 'self'; form-action 'self';">
   <title>결제 결과 | 노아</title>
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
@@ -74,6 +74,7 @@
       인천광역시 서해구 청라한내로100번길 10, 4층 411,412-L044호 · 대표전화 <a href="tel:01066586482">010-6658-6482</a> · cccompanymaster@gmail.com
     </footer>
   </main>
+  <script src="js/track.js"></script>
   <script src="js/catalog.js"></script>
   <script>
   (function () {
@@ -142,9 +143,9 @@
             btn('main', 'shop.html?order=' + encodeURIComponent(itemId) + '&oid=' + encodeURIComponent(oid), '작업 요청서 작성하기 →');
           }
           try {
-            if (typeof gtag === 'function' && !sessionStorage.getItem('noahPaid_' + oid)) {
+            if (typeof gtag === 'function' && !sessionStorage.getItem('noahPaid_' + oid) && !localStorage.getItem('noahPaid_' + oid)) {
               gtag('event', 'purchase', {transaction_id: oid, currency: 'KRW', value: status.amount, items: items});
-              sessionStorage.setItem('noahPaid_' + oid, '1');
+              localStorage.setItem('noahPaid_' + oid, '1');
             }
           } catch (_) {}
         }).catch(awaitingConfirmation);
@@ -160,7 +161,6 @@
     }
   })();
   </script>
-<script src="js/track.js" defer></script>
 <script src="js/attrib.js" defer></script>
 </body>
 </html>

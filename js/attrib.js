@@ -51,6 +51,7 @@
   let rec = null;
   try { rec = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (_) {}
   if (rec && Date.now() - (rec.first?.t || 0) > TTL) rec = null;
+  if (location.pathname === '/pay-result.html' && rec) now = null;
   if (now) {
     now.lp = location.pathname.slice(0, 60);
     now.t = Date.now();

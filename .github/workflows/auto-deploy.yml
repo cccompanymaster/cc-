@@ -31,6 +31,9 @@ jobs:
       - name: Check tag IDs match CSP and privacy policy
         run: python3 .claude/build/tags/sync_tags.py --check
 
+      - name: Check gallery and consent-gated conversion events
+        run: node --test .claude/build/tags/tracking.test.mjs
+
       - name: Force push to gh-pages
         run: git push origin HEAD:gh-pages --force
 
@@ -54,7 +57,7 @@ jobs:
                     for node in ET.parse(sm).findall("{*}url/{*}loc")}
           urls = []
           for f in diff:
-              if f.startswith((".", "templates/")) or not f.endswith((".html", ".xml", ".txt")):
+              if f.startswith(".") or not f.endswith((".html", ".xml", ".txt")):
                   continue
               if f == "index.html" or f.endswith("/index.html"):
                   f = f[: -len("index.html")]

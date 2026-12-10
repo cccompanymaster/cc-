@@ -6,7 +6,7 @@
 (function () {
   'use strict';
   var TAG_IDS = {
-    naver: '', // 네이버 공통키 wa: 검색광고 프리미엄 로그분석 AccountId 또는 네이버 애널리틱스 ID — 둘 중 하나만
+    naver: 's_1343463083f7', // 네이버 공통키 wa: 검색광고 프리미엄 로그분석 AccountId 또는 네이버 애널리틱스 ID — 둘 중 하나만
     meta: '', // Meta 픽셀 ID
     kakao: '', // 카카오 픽셀 & SDK Track ID
     karrot: '', // 당근 전환 추적 코드 ID
@@ -32,11 +32,16 @@
       b.onclick=function(){ try {localStorage.setItem(adConsentKey,item[0]); location.reload();} catch (_) {p.textContent='선택을 저장하지 못했습니다. 광고 측정은 기본적으로 꺼져 있습니다.';} };
       panel.appendChild(b);
     });
+    var style = document.createElement('link');
+    style.rel = 'stylesheet'; style.href = '/css/ad-choice.css'; document.head.appendChild(style);
+    var policy = document.createElement('a'); policy.href = '/privacy.html'; policy.textContent = '개인정보처리방침';
+    if (!privacy) panel.appendChild(policy);
+    panel.className = privacy ? 'ad-choice-settings' : 'ad-choice-banner';
     (document.querySelector('main') || document.body).appendChild(panel);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',showAdChoice,{once:true}); else showAdChoice();
 
-  var CONTACT = { naver: 'custom001', meta: 'Contact' };
+  var CONTACT = { meta: 'Contact' };
   var MAP = {
     generate_lead: { naver: 'lead', meta: 'Lead', kakao: 'participation', karrot: 'Lead' },
     purchase: { naver: 'purchase', meta: 'Purchase', kakao: 'purchase', karrot: 'Purchase' },
@@ -85,15 +90,66 @@
     load('https://www.clarity.ms/tag/' + encodeURIComponent(TAG_IDS.clarity));
   }
 
+  // 운영 집계에는 고정된 분류 두 개만 전송합니다. 쿠키와 이전 페이지 주소도 보내지 않습니다.
+  var siteHost = /^(www\.)?noahgroup\.co\.kr$/;
+  var canCount = siteHost.test(location.hostname) && !navigator.webdriver &&
+    navigator.globalPrivacyControl !== true && navigator.doNotTrack !== '1' &&
+    location.pathname !== '/404.html';
+  function channel(source, medium) {
+    var s = String(source || '').toLowerCase(), m = String(medium || '').toLowerCase();
+    if (/^(cpc|ppc|paid.*|display|cpm)$/.test(m)) return /^(naver|.*\.naver\.com|네이버)$/.test(s) ? 'naver_ad' : 'other_ad';
+    if (m === 'ai' || /^(chatgpt|perplexity|claude|gemini|copilot|뤼튼|clova x|deepseek|grok)(\.|$)/.test(s) || /(^|\.)(chatgpt\.com|claude\.ai|perplexity\.ai|gemini\.google\.com|copilot\.microsoft\.com)$/.test(s)) return 'ai';
+    if (m === 'social' || /(^|\.)(blog\.naver\.com|cafe\.naver\.com|instagram\.com|facebook\.com|youtube\.com|kakao\.com|x\.com|t\.co|tiktok\.com)$/.test(s)) return 'social';
+    if (s === 'naver' || /(^|\.)naver\.com$/.test(s)) return 'naver_search';
+    if (m === 'organic' || /(^|\.)(google\.[a-z.]+|daum\.net|bing\.com|duckduckgo\.com)$/.test(s)) return 'other_search';
+    return !s || s === '(direct)' ? 'direct' : 'referral';
+  }
+  function sourceOfPage() {
+    var q = new URLSearchParams(location.search);
+    if (q.has('n_media') || q.has('n_query') || q.has('n_keyword')) return 'naver_ad';
+    if (q.get('utm_source')) return channel(q.get('utm_source'), q.get('utm_medium'));
+    if (q.has('gclid') || q.has('wbraid') || q.has('gbraid')) return 'other_ad';
+    if (q.has('fbclid')) return 'social';
+    var host = '';
+    try { if (document.referrer) host = new URL(document.referrer).hostname; } catch (_) {}
+    return siteHost.test(host) ? 'internal' : channel(host, '');
+  }
+  function count(event, source) {
+    if (!canCount) return;
+    fetch('/events/site', {
+      method: 'POST', body: event + '|' + source, credentials: 'omit',
+      referrerPolicy: 'no-referrer', keepalive: true
+    }).catch(function () {});
+  }
+  var currentSource = canCount ? sourceOfPage() : 'direct';
+  function countView() { count('view', currentSource); }
+  if (document.prerendering) document.addEventListener('prerenderingchange', countView, {once:true});
+  else countView();
+  function countCompletion(event) {
+    var attr = window.NOAH_SRC && window.NOAH_SRC.get();
+    var last = attr && (attr.last || attr.first);
+    count(event, last ? channel(last.s, last.m) : currentSource === 'internal' ? 'unknown' : currentSource);
+  }
+
   function fanOut(name, params) {
     var map = MAP[name];
     params = params || {};
     var value = Number(params.value) || 0;
+    if (name === 'generate_lead') {
+      if (params.method !== 'inquiry_form' && params.method !== 'order_form') return;
+      safely(function () { countCompletion('lead'); });
+    } else if (name === 'purchase') {
+      if (!Number.isSafeInteger(value) || value <= 0 || !/^NOAH-\d{14}-[0-9a-f]{8}$/.test(params.transaction_id || '')) return;
+      safely(function () { countCompletion('purchase'); });
+    }
     if (TAG_IDS.clarity && window.clarity) safely(function () { window.clarity('event', name); });
     if (!map) return;
     if (TAG_IDS.naver && map.naver) {
       var conv = { type: map.naver };
-      if (value) conv.value = String(value);
+      if (map.naver === 'purchase') {
+        conv.value = String(value);
+        conv.id = params.transaction_id;
+      }
       safely(function () { naverReady ? window.wcs.trans(conv) : naverQueue.push(conv); });
     }
     if (TAG_IDS.meta && map.meta) safely(function () { window.fbq('track', map.meta, value ? { value: value, currency: 'KRW' } : {}); });

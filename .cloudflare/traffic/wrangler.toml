@@ -1,0 +1,20 @@
+name = "noahgroup-traffic"
+main = "worker.mjs"
+compatibility_date = "2026-06-01"
+workers_dev = false
+preview_urls = false
+routes = [
+  { pattern = "noahgroup.co.kr/events/site", zone_name = "noahgroup.co.kr" },
+  { pattern = "noahgroup.co.kr/admin/traffic*", zone_name = "noahgroup.co.kr" }
+]
+
+[[durable_objects.bindings]]
+name = "COUNTERS"
+class_name = "TrafficCounters"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["TrafficCounters"]
+
+[observability]
+enabled = false

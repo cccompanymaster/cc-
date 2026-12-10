@@ -241,7 +241,7 @@ form.addEventListener('submit', async (e) => {
     ok.textContent = cur.oid ? '✓ 작업 요청서가 접수됐습니다. 담당자가 확인 후 착수 일정을 안내드립니다.' : okDefault;
     ok.textContent += ' 접수번호: ' + receipt.receiptId;
     ok.hidden = false;
-    if (!receipt.duplicate && typeof gtag === 'function') gtag('event', 'generate_lead', { method: 'order_form', item_name: cur.svc.title, item_variant: cur.opt });
+    if (!cur.oid && !receipt.duplicate && typeof gtag === 'function') gtag('event', 'generate_lead', { method: 'order_form', item_name: cur.svc.title, item_variant: cur.opt });
   } catch (err) {
     console.error('[Order] 전송 실패:', err);
     if (typeof gtag === 'function') gtag('event', 'form_error', { form: 'order' });

@@ -16,8 +16,8 @@ PRIVACY = os.path.join(ROOT, 'privacy.html')
 
 TOOLS = {
     'naver': {
-        'script-src': ['https://wcs.naver.net'], 'connect-src': ['https://wcs.naver.com'], 'img-src': ['https://wcs.naver.com'],
-        'row': ('네이버 검색광고 프리미엄 로그분석·네이버 애널리틱스 (네이버 주식회사)', '네이버 검색·광고 유입 통계, 광고 전환 측정'), 'ad': True,
+        'script-src': ['https://wcs.naver.net', 'https://ssl.pstatic.net/melona/libs/gfp-nac-module/synchronizer.js'], 'connect-src': ['https://wcs.naver.com'], 'img-src': ['https://wcs.naver.com'],
+        'row': ('네이버 검색광고 전환 추적 (네이버 주식회사)', '네이버 검색·광고 유입 통계, 광고 전환 측정'), 'ad': True,
     },
     'meta': {
         'script-src': ['https://connect.facebook.net'], 'connect-src': ['https://www.facebook.com', 'https://connect.facebook.net'], 'img-src': ['https://www.facebook.com'],
@@ -83,6 +83,7 @@ def privacy_block(on):
 {chr(10).join(rows)}
       </tbody>
     </table>
+    <p>자체 운영 통계에는 한국 시간 기준 날짜, 유입 분류, 페이지 조회·접수·결제 이벤트별 건수만 저장합니다. IP 주소, 전체 URL, 검색어, 고객 정보는 이 집계에 저장하지 않습니다.</p>
     <p>광고·검색·AI 답변 등으로 들어온 경우 유입 경로(광고 캠페인 이름, 검색 키워드, 들어온 사이트 주소, 처음 연 페이지, 날짜)를 이용자의 브라우저에 90일 동안 보관했다가, 문의·주문을 보낼 때 함께 저장해 광고 성과를 확인하는 데 씁니다. 개인을 알아볼 수 있는 정보는 넣지 않습니다.</p>{ad_note}
     <p>이용자는 브라우저 설정에서 쿠키 저장을 거부하거나 지울 수 있고, Google 애널리틱스는 <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">차단 부가기능</a>으로 수집을 막을 수 있습니다. 쿠키를 거부해도 문의·주문 등 서비스 이용에는 지장이 없습니다.</p>
     {END}'''
@@ -119,7 +120,7 @@ def main():
         print('tags: CSP·개인정보처리방침이 js/track.js와 일치')
         return
     for path, text in changes.items():
-        open(path, 'w', encoding='utf-8').write(text)
+        open(path, 'w', encoding='utf-8', newline='\n').write(text)
     print('tags: ' + (', '.join(names) if names else '이미 최신'))
 
 
