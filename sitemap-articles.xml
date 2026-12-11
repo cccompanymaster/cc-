@@ -4,9 +4,13 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://noahgroup.co.kr/articles/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://noahgroup.co.kr/articles/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://noahgroup.co.kr/articles/index-en.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://noahgroup.co.kr/articles/index-zh.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://noahgroup.co.kr/articles/"/>
   </url>
   <url>
     <loc>https://noahgroup.co.kr/articles/new-sns-platforms-2026.html</loc>
@@ -208,12 +212,13 @@
   </url>
   <url>
     <loc>https://noahgroup.co.kr/articles/index-en.html</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://noahgroup.co.kr/articles/index-en.html"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://noahgroup.co.kr/articles/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://noahgroup.co.kr/articles/index-en.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://noahgroup.co.kr/articles/index-en.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://noahgroup.co.kr/articles/index-zh.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://noahgroup.co.kr/articles/"/>
   </url>
   <url>
     <loc>https://noahgroup.co.kr/articles/korea-market-entry-naver-seo.html</loc>
@@ -297,11 +302,13 @@
   </url>
   <url>
     <loc>https://noahgroup.co.kr/articles/index-zh.html</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://noahgroup.co.kr/articles/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://noahgroup.co.kr/articles/index-en.html"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://noahgroup.co.kr/articles/index-zh.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://noahgroup.co.kr/articles/index-zh.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://noahgroup.co.kr/articles/"/>
   </url>
   <url>
     <loc>https://noahgroup.co.kr/articles/china-brand-korea-entry.html</loc>

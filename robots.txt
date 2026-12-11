@@ -39,6 +39,7 @@
 
 # 기본: 모든 크롤러 허용
 User-agent: *
+Disallow: /cdn-cgi/l/email-protection
 Allow: /
 Disallow: /admin/
 Disallow: /apps-script/
@@ -48,6 +49,7 @@ Disallow: /*.log$
 
 # Google 검색
 User-agent: Googlebot
+Disallow: /cdn-cgi/l/email-protection
 Allow: /
 Disallow: /admin/
 
@@ -62,12 +64,14 @@ Allow: /*.webp$
 
 # 네이버 검색 (Yeti) — 국내 SEO 핵심
 User-agent: Yeti
+Disallow: /cdn-cgi/l/email-protection
 Allow: /
 Disallow: /admin/
 Crawl-delay: 1
 
 # Bing
 User-agent: Bingbot
+Disallow: /cdn-cgi/l/email-protection
 Allow: /
 Disallow: /admin/
 

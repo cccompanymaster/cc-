@@ -92,23 +92,19 @@
   </url>
   <url>
     <loc>https://noahgroup.co.kr/products-en.html</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://noahgroup.co.kr/shop.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://noahgroup.co.kr/products-en.html"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://noahgroup.co.kr/products-zh.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://noahgroup.co.kr/shop.html"/>
   </url>
   <url>
     <loc>https://noahgroup.co.kr/products-zh.html</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://noahgroup.co.kr/shop.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://noahgroup.co.kr/products-en.html"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://noahgroup.co.kr/products-zh.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://noahgroup.co.kr/shop.html"/>
   </url>
   <url>
     <loc>https://noahgroup.co.kr/impact-2026.html</loc>
