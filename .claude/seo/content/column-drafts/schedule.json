@@ -200,6 +200,14 @@
     "english-academy-marketing",
     "sms-marketing-rules"
    ]
+  },
+  {
+   "date": "2026-12-11",
+   "slugs": [
+    "discount-ad-rules",
+    "ai-image-ad",
+    "job-posting-rules"
+   ]
   }
  ],
  "published": {
@@ -297,7 +305,10 @@
   "pension-marketing": "2026-12-09",
   "rental-car-marketing": "2026-12-10",
   "english-academy-marketing": "2026-12-10",
-  "sms-marketing-rules": "2026-12-10"
+  "sms-marketing-rules": "2026-12-10",
+  "discount-ad-rules": "2026-12-11",
+  "ai-image-ad": "2026-12-11",
+  "job-posting-rules": "2026-12-11"
  },
  "rewrite_batches": [
   {

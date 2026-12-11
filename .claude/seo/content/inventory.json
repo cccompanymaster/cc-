@@ -2382,5 +2382,29 @@
 "pub": "2026-12-10",
 "mod": "2026-12-10",
 "faq": 3
+},
+{
+"url": "column/discount-ad-rules.html",
+"title": "할인 광고 표시 — 정가·할인율·기간을 적는 기준",
+"lang": "ko",
+"pub": "2026-12-11",
+"mod": "2026-12-11",
+"faq": 3
+},
+{
+"url": "column/ai-image-ad.html",
+"title": "AI 이미지 광고 — 생성형 AI 표시와 저작권 확인",
+"lang": "ko",
+"pub": "2026-12-11",
+"mod": "2026-12-11",
+"faq": 3
+},
+{
+"url": "column/job-posting-rules.html",
+"title": "채용 공고 작성 — 거짓 구인광고 금지와 근로조건 표시",
+"lang": "ko",
+"pub": "2026-12-11",
+"mod": "2026-12-11",
+"faq": 3
 }
 ]
