@@ -208,6 +208,14 @@
     "ai-image-ad",
     "job-posting-rules"
    ]
+  },
+  {
+   "date": "2026-12-12",
+   "slugs": [
+    "naver-talktalk",
+    "side-dish-shop-marketing",
+    "place-ad"
+   ]
   }
  ],
  "published": {
@@ -308,7 +316,10 @@
   "sms-marketing-rules": "2026-12-10",
   "discount-ad-rules": "2026-12-11",
   "ai-image-ad": "2026-12-11",
-  "job-posting-rules": "2026-12-11"
+  "job-posting-rules": "2026-12-11",
+  "naver-talktalk": "2026-12-12",
+  "side-dish-shop-marketing": "2026-12-12",
+  "place-ad": "2026-12-12"
  },
  "rewrite_batches": [
   {

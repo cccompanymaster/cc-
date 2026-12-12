@@ -2406,5 +2406,29 @@
 "pub": "2026-12-11",
 "mod": "2026-12-11",
 "faq": 3
+},
+{
+"url": "column/naver-talktalk.html",
+"title": "네이버 톡톡 — 상담 연결과 자동응답 설정",
+"lang": "ko",
+"pub": "2026-12-12",
+"mod": "2026-12-12",
+"faq": 3
+},
+{
+"url": "column/side-dish-shop-marketing.html",
+"title": "반찬가게 마케팅 — 원산지 표시와 예약 주문 안내",
+"lang": "ko",
+"pub": "2026-12-12",
+"mod": "2026-12-12",
+"faq": 3
+},
+{
+"url": "column/place-ad.html",
+"title": "플레이스 광고 — 네이버 지도 검색 광고 설정과 비용",
+"lang": "ko",
+"pub": "2026-12-12",
+"mod": "2026-12-12",
+"faq": 3
 }
 ]
