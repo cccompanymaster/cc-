@@ -2,6 +2,9 @@
   "default": "consultation",
   "overrides": {
     "homepage-blog": "editorial",
+    "driving-school-marketing": "auto-showroom",
+    "hearing-aid-marketing": "hospital",
+    "flyer-marketing": "ads",
     "rental-car-marketing": "auto-showroom",
     "sms-marketing-rules": "ads",
     "security-check": "security",

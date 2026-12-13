@@ -216,6 +216,14 @@
     "side-dish-shop-marketing",
     "place-ad"
    ]
+  },
+  {
+   "date": "2026-12-13",
+   "slugs": [
+    "driving-school-marketing",
+    "hearing-aid-marketing",
+    "flyer-marketing"
+   ]
   }
  ],
  "published": {
@@ -319,7 +327,10 @@
   "job-posting-rules": "2026-12-11",
   "naver-talktalk": "2026-12-12",
   "side-dish-shop-marketing": "2026-12-12",
-  "place-ad": "2026-12-12"
+  "place-ad": "2026-12-12",
+  "driving-school-marketing": "2026-12-13",
+  "hearing-aid-marketing": "2026-12-13",
+  "flyer-marketing": "2026-12-13"
  },
  "rewrite_batches": [
   {
