@@ -2,6 +2,8 @@
   "default": "consultation",
   "overrides": {
     "homepage-blog": "editorial",
+    "laundry-marketing": "storefront",
+    "postpartum-care-marketing": "hospital",
     "driving-school-marketing": "auto-showroom",
     "hearing-aid-marketing": "hospital",
     "flyer-marketing": "ads",

@@ -224,6 +224,14 @@
     "hearing-aid-marketing",
     "flyer-marketing"
    ]
+  },
+  {
+   "date": "2026-12-14",
+   "slugs": [
+    "laundry-marketing",
+    "postpartum-care-marketing",
+    "phone-store-marketing"
+   ]
   }
  ],
  "published": {
@@ -330,7 +338,10 @@
   "place-ad": "2026-12-12",
   "driving-school-marketing": "2026-12-13",
   "hearing-aid-marketing": "2026-12-13",
-  "flyer-marketing": "2026-12-13"
+  "flyer-marketing": "2026-12-13",
+  "laundry-marketing": "2026-12-14",
+  "postpartum-care-marketing": "2026-12-14",
+  "phone-store-marketing": "2026-12-14"
  },
  "rewrite_batches": [
   {
