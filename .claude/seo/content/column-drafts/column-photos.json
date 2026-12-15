@@ -2,6 +2,8 @@
   "default": "consultation",
   "overrides": {
     "homepage-blog": "editorial",
+    "price-display-rules": "restaurant",
+    "pet-hotel-marketing": "reviews",
     "laundry-marketing": "storefront",
     "postpartum-care-marketing": "hospital",
     "driving-school-marketing": "auto-showroom",

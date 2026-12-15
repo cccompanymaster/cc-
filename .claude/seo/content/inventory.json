@@ -2478,5 +2478,29 @@
 "pub": "2026-12-14",
 "mod": "2026-12-14",
 "faq": 3
+},
+{
+"url": "column/price-display-rules.html",
+"title": "옥외가격표시제 — 음식점·미용실 가격 게시 기준",
+"lang": "ko",
+"pub": "2026-12-15",
+"mod": "2026-12-15",
+"faq": 3
+},
+{
+"url": "column/pet-hotel-marketing.html",
+"title": "펫호텔 마케팅 — 동물위탁관리업 등록과 안전 안내",
+"lang": "ko",
+"pub": "2026-12-15",
+"mod": "2026-12-15",
+"faq": 3
+},
+{
+"url": "column/wine-shop-marketing.html",
+"title": "와인샵 마케팅 — 주류 통신판매 제한과 픽업 안내",
+"lang": "ko",
+"pub": "2026-12-15",
+"mod": "2026-12-15",
+"faq": 3
 }
 ]

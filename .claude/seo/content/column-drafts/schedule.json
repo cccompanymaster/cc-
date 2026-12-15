@@ -232,6 +232,14 @@
     "postpartum-care-marketing",
     "phone-store-marketing"
    ]
+  },
+  {
+   "date": "2026-12-15",
+   "slugs": [
+    "price-display-rules",
+    "pet-hotel-marketing",
+    "wine-shop-marketing"
+   ]
   }
  ],
  "published": {
@@ -341,7 +349,10 @@
   "flyer-marketing": "2026-12-13",
   "laundry-marketing": "2026-12-14",
   "postpartum-care-marketing": "2026-12-14",
-  "phone-store-marketing": "2026-12-14"
+  "phone-store-marketing": "2026-12-14",
+  "price-display-rules": "2026-12-15",
+  "pet-hotel-marketing": "2026-12-15",
+  "wine-shop-marketing": "2026-12-15"
  },
  "rewrite_batches": [
   {
