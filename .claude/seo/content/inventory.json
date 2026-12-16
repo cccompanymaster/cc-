@@ -2502,5 +2502,29 @@
 "pub": "2026-12-15",
 "mod": "2026-12-15",
 "faq": 3
+},
+{
+"url": "column/coupon-marketing.html",
+"title": "쿠폰 마케팅 — 유효기간과 사용 조건 표시",
+"lang": "ko",
+"pub": "2026-12-16",
+"mod": "2026-12-16",
+"faq": 3
+},
+{
+"url": "column/travel-agency-marketing.html",
+"title": "여행사 마케팅 — 여행업 등록과 보증보험 안내",
+"lang": "ko",
+"pub": "2026-12-16",
+"mod": "2026-12-16",
+"faq": 3
+},
+{
+"url": "column/banner-ad.html",
+"title": "현수막 광고 — 지정게시대와 신고 기준",
+"lang": "ko",
+"pub": "2026-12-16",
+"mod": "2026-12-16",
+"faq": 3
 }
 ]

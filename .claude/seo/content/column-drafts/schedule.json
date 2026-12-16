@@ -240,6 +240,14 @@
     "pet-hotel-marketing",
     "wine-shop-marketing"
    ]
+  },
+  {
+   "date": "2026-12-16",
+   "slugs": [
+    "coupon-marketing",
+    "travel-agency-marketing",
+    "banner-ad"
+   ]
   }
  ],
  "published": {
@@ -352,7 +360,10 @@
   "phone-store-marketing": "2026-12-14",
   "price-display-rules": "2026-12-15",
   "pet-hotel-marketing": "2026-12-15",
-  "wine-shop-marketing": "2026-12-15"
+  "wine-shop-marketing": "2026-12-15",
+  "coupon-marketing": "2026-12-16",
+  "travel-agency-marketing": "2026-12-16",
+  "banner-ad": "2026-12-16"
  },
  "rewrite_batches": [
   {

@@ -2,6 +2,8 @@
   "default": "consultation",
   "overrides": {
     "homepage-blog": "editorial",
+    "coupon-marketing": "shop-marketing",
+    "banner-ad": "local-search",
     "price-display-rules": "restaurant",
     "pet-hotel-marketing": "reviews",
     "laundry-marketing": "storefront",
