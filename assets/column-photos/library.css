@@ -1,0 +1,68 @@
+.library-photo {
+  margin: 1.75rem auto;
+  max-width: 780px;
+}
+.library-photo img, .library-thumb {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.library-photo img, .card > .library-thumb {
+  border-radius: 12px;
+}
+.library-photo figcaption {
+  margin-top: 0.45rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: #66615c;
+}
+.card > .library-thumb {
+  margin-bottom: 1rem;
+}
+.ac-thumb .ac-tag {
+  z-index: 1;
+  background: rgb(18 20 30 / 78%);
+  color: #fff;
+}
+.mag-bento .mag-feature {
+  flex-direction: column;
+  align-items: stretch;
+  min-height: 0;
+}
+.mag-feature > .library-pick {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.mag-bento .mag-feature-body {
+  padding: clamp(22px, 3vw, 38px);
+  margin: auto 0;
+}
+.mag-bento .mag-side-card {
+  display: grid;
+  grid-template-columns: 1fr min(25%, 112px);
+  column-gap: 15px;
+  align-content: center;
+}
+.mag-side-card .mag-tag {
+  justify-self: start;
+}
+.mag-side-card > .library-pick {
+  grid-column: 2;
+  grid-row: 1 / span 4;
+  align-self: center;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 10px;
+}
+@media (max-width: 560px) {
+  .mag-side-card > .library-pick { grid-row: 1 / span 2; }
+  .mag-side-card p, .mag-side-card .mag-stat { grid-column: 1 / -1; }
+}
