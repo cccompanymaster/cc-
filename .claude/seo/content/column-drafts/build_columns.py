@@ -2,6 +2,7 @@
 # 사용: python3 build_columns.py slug1 slug2 ...  (인자 없으면 specs 전체) / --out DIR 로 저장 위치 변경
 import re, json, html, sys, os, glob
 from column_photos import illustrate_article
+from article_metadata import enrich
 D = os.path.dirname(os.path.abspath(__file__)).replace(os.sep, '/') + '/'
 ROOT = D.split('/.claude/')[0] + '/' if '/.claude/' in D else '/home/user/cc-/'
 CAT = {'ad': '광고 플랫폼', 'expo': '상위노출', 'blog': '블로그 운영', 'industry': '업종별 마케팅', 'pro': '전문직 마케팅',
@@ -134,5 +135,5 @@ if __name__ == '__main__':
         else:
             pub, mod = sched['published'].get(sp['slug']) or date, None
         assert pub and (mod or 'published' not in sp), ('날짜 없음', sp['slug'])
-        open(os.path.join(outdir, sp['slug'] + '.html'), 'w', encoding='utf-8').write(build(sp, links, pub, mod))
+        open(os.path.join(outdir, sp['slug'] + '.html'), 'w', encoding='utf-8').write(enrich(build(sp, links, pub, mod)))
         print('built', sp['slug'], pub, mod or '')

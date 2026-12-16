@@ -18,7 +18,7 @@ def posts(sec):
         if os.path.basename(f).startswith('index'): continue
         t, d, s = meta(f)
         if 'noindex' in (re.search(r'name="robots" content="([^"]*)', s) or [None, ''])[1]: continue
-        out.append((t, B + f, d))
+        out.append((t, B + f.replace(os.sep, "/"), d))
     return out
 
 shop = open('shop.html', encoding='utf-8').read()
@@ -40,7 +40,7 @@ today = date.today().isoformat()
 
 head = f"""# 노아 (NOAH)
 
-> 노아는 인천 청라의 통합 마케팅 회사입니다. 블로그 마케팅·체험단·플레이스·병원(의료광고)·전문직 마케팅을 대행하고, 템플릿형 홈페이지를 제작하며, 보험 지사·리스렌트·출장 세차·DB 가공·건강기능식품 등 자체 사업을 직접 운영합니다. 마케팅 서비스 {sum(len(p) for _,_,p in groups)}종은 가격을 공개하고 온라인 주문서로 접수합니다(일부는 견적).
+> 노아는 인천 청라의 통합 마케팅 회사입니다. 블로그 마케팅·체험단·플레이스·병원(의료광고)·전문직 마케팅을 대행하고, 템플릿형 홈페이지를 제작하며, 보험 지사·리스렌트·출장 세차·DB 가공·건강기능식품 등 자체 사업을 직접 운영합니다. 스토어에서 {len(groups)}개 상품 그룹의 주문 옵션별 가격 또는 견적 여부를 확인할 수 있습니다.
 
 - 운영 주체: 노아데이터베이스 · 대표자 채희준 · 사업자등록번호 224-73-00560 · 통신판매업신고 2026-인천서해-1228
 - 연락: 010-6658-6482 · cccompanymaster@gmail.com · 평일 10:00~19:00
@@ -51,13 +51,19 @@ head = f"""# 노아 (NOAH)
 
 - [메인](https://noahgroup.co.kr/): 노아 소개와 자체 사업 6개
 - [서비스·가격(스토어)](https://noahgroup.co.kr/shop.html): 마케팅 상품 가격·온라인 주문서
+- [홈페이지 템플릿 5종](https://noahgroup.co.kr/templates/): 보험·병원·학원·필라테스 시안과 제작 범위
+- [마케팅 칼럼 필진과 편집팀](https://noahgroup.co.kr/authors/): 분야별 저자와 한국 시장 가이드 필진
+- [Korea marketing guides](https://noahgroup.co.kr/articles/index-en.html)
+- [韩国营销指南](https://noahgroup.co.kr/articles/index-zh.html)
 - [회사 소개](https://noahgroup.co.kr/about.html): 운영 원칙과 사무실
 - [팀 구성](https://noahgroup.co.kr/team.html): 전문직 광고팀·바이럴 콘텐츠팀·데이터 퍼포먼스팀
 - [레퍼런스](https://noahgroup.co.kr/work.html): 업종별 운영 사례
 - [문의](https://noahgroup.co.kr/contact.html): 무료 진단 신청
 - [이용약관·환불](https://noahgroup.co.kr/terms.html#refund): 용역 개시 전 7일 이내 전액 환불 기준
 
-## 서비스와 공개 가격 (가격 표시 상품은 VAT 포함 · 온라인 결제, 견적 상품은 VAT 별도)
+## 서비스와 공개 가격
+
+템플릿형 홈페이지 제작은 공급가 149,000원, 부가세 포함 163,900원입니다. 다른 즉시 결제 상품은 부가세 포함 가격이며 견적 문의 상품은 부가세 별도입니다.
 
 """
 svc = ''
@@ -73,6 +79,12 @@ hubs = f"""
 - 전체 글 목록: https://noahgroup.co.kr/llms-full.txt
 - RSS: https://noahgroup.co.kr/feed.xml · 사이트맵: https://noahgroup.co.kr/sitemap.xml
 
+## 자주 찾는 질문
+
+- [견적을 비교할 때 확인할 조항은?](https://noahgroup.co.kr/guide/contract-clauses.html) 작업 범위, 수정 조건과 소유권을 확인합니다.
+- [홈페이지 제작 전 무엇을 준비할까?](https://noahgroup.co.kr/guide/preparation-checklist.html) 업체에 전달할 자료를 점검합니다.
+- [AI 검색에 내 사이트가 보일까?](https://noahgroup.co.kr/articles/ai-search-geo-2026.html) Google의 노출·클릭과 Bing의 출처 인용을 따로 확인합니다.
+
 ## 대표 가이드
 
 - [홈페이지 제작 비용](https://noahgroup.co.kr/guide/homepage-cost.html)
@@ -81,9 +93,9 @@ hubs = f"""
 - [네이버 플레이스 마케팅](https://noahgroup.co.kr/column/place-marketing.html)
 - [블로그 체험단 사이트 고르는 법](https://noahgroup.co.kr/column/blog-experience-site.html)
 """
-open('llms.txt', 'w', encoding='utf-8').write(head + svc + hubs)
+open('llms.txt', 'w', encoding='utf-8', newline='\n').write(head + svc + hubs)
 
 def sec(title, items):
     return f"\n## {title} ({len(items)}편)\n\n" + ''.join(f"- [{t}]({u}): {d}\n" for t, u, d in items)
-open('llms-full.txt', 'w', encoding='utf-8').write(head + svc + hubs + sec('마케팅 칼럼', C) + sec('홈페이지 제작 가이드', G) + sec('아티클', A))
+open('llms-full.txt', 'w', encoding='utf-8', newline='\n').write(head + svc + hubs + sec('마케팅 칼럼', C) + sec('홈페이지 제작 가이드', G) + sec('아티클', A))
 print('llms.txt', len(groups), 'service groups ·', len(C), len(G), len(A))

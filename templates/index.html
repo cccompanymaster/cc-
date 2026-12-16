@@ -8,8 +8,16 @@
 <script src="/js/track.js?v=238148bbd365" defer></script>
 <script src="/js/attrib.js?v=3ebd63ba1ca7" defer></script>
 <meta name="theme-color" content="#120e14">
-<title>템플릿 갤러리 | 노아 — 홈페이지 템플릿 라인업</title>
-<meta name="description" content="노아 웹 템플릿 라인업 — 고객이 직접 고르는 홈페이지 스타일 데모 모음.">
+<title>업종별 홈페이지 템플릿 5종 | 보험·의료·학원·필라테스 | 노아그룹</title>
+<meta name="description" content="상담 신청, 진료 안내, 시간표와 체험 예약 등 필요한 기능에 맞춰 홈페이지 시안 5종을 비교하세요. 템플릿형 제작은 공급가 149,000원, 부가세 포함 163,900원입니다.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="업종별 홈페이지 템플릿 5종 | 보험·의료·학원·필라테스 | 노아그룹">
+<meta property="og:description" content="상담 신청, 진료 안내, 시간표와 체험 예약 등 필요한 기능에 맞춰 홈페이지 시안 5종을 비교하세요. 템플릿형 제작은 공급가 149,000원, 부가세 포함 163,900원입니다.">
+<meta property="og:url" content="https://noahgroup.co.kr/templates/">
+<meta property="og:image" content="https://noahgroup.co.kr/og-noah-glass.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://noahgroup.co.kr/templates/#page","url":"https://noahgroup.co.kr/templates/","name":"업종별 홈페이지 템플릿 5종 | 보험·의료·학원·필라테스 | 노아그룹","description":"상담 신청, 진료 안내, 시간표와 체험 예약 등 필요한 기능에 맞춰 홈페이지 시안 5종을 비교하세요. 템플릿형 제작은 공급가 149,000원, 부가세 포함 163,900원입니다.","inLanguage":"ko-KR","breadcrumb":{"@id":"https://noahgroup.co.kr/templates/#breadcrumbs"},"mainEntity":{"@type":"ItemList","numberOfItems":5,"itemListElement":[{"@type":"ListItem","position":1,"name":"스토리텔링형 — 온담 (보험설계사)","url":"https://noahgroup.co.kr/templates/#t-01"},{"@type":"ListItem","position":2,"name":"프리미엄 메디컬 — 르블랑 (성형외과·피부과)","url":"https://noahgroup.co.kr/templates/#t-02"},{"@type":"ListItem","position":3,"name":"밝은 교육형 — 새길수학 (학원)","url":"https://noahgroup.co.kr/templates/#t-03"},{"@type":"ListItem","position":4,"name":"클린 메디컬 — 맑은결내과 (내과·검진)","url":"https://noahgroup.co.kr/templates/#t-04"},{"@type":"ListItem","position":5,"name":"웰니스 스튜디오 — 느린숨 필라테스","url":"https://noahgroup.co.kr/templates/#t-05"}]}},{"@type":"BreadcrumbList","@id":"https://noahgroup.co.kr/templates/#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://noahgroup.co.kr/"},{"@type":"ListItem","position":2,"name":"서비스·가격","item":"https://noahgroup.co.kr/shop.html"},{"@type":"ListItem","position":3,"name":"홈페이지 템플릿","item":"https://noahgroup.co.kr/templates/"}]}]}</script>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -28,7 +36,7 @@ a{color:inherit;text-decoration:none}
 .eyebrow{font-size:12.5px;font-weight:800;letter-spacing:.28em;color:var(--gold);margin-bottom:18px}
 h1{font-weight:900;font-size:clamp(30px,5vw,58px);letter-spacing:-2px;line-height:1.25}
 .sub{margin:20px auto 0;max-width:600px;color:var(--sub);font-size:15.5px;line-height:1.85}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;padding:clamp(40px,6vh,70px) 0 30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:22px;padding:clamp(40px,6vh,70px) 0 30px}
 .tpl{background:rgba(232,220,194,.04);border:1px solid rgba(194,163,107,.22);border-radius:20px;overflow:hidden;transition:border-color .3s,transform .3s;display:flex;flex-direction:column}
 .tpl:hover{border-color:rgba(194,163,107,.55);transform:translateY(-5px)}
 .tpl-cover{height:170px;display:flex;align-items:center;justify-content:center;font-size:52px;position:relative}
@@ -48,22 +56,33 @@ h1{font-weight:900;font-size:clamp(30px,5vw,58px);letter-spacing:-2px;line-heigh
 .note a{color:var(--gold-soft);text-decoration:underline}
 footer{padding:40px 0;text-align:center;background:var(--bg-hero);border-top:1px solid rgba(255,255,255,.06);font-size:12.5px;color:var(--dim)}
 footer a{color:var(--gold-soft);text-decoration:underline}
+.crumbs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;font-size:13px;color:var(--sub);margin-bottom:26px}
+.crumbs a:hover,.hero .sub a:hover,.note a:hover{color:white}
+.hero{padding-top:clamp(44px,7vh,80px)}
+.hero .sub a,.crumbs a{text-decoration:underline;text-underline-offset:4px}
+.note h2{font-size:clamp(19px,3vw,23px);color:var(--white);letter-spacing:-.6px}
+.note h3{font-size:16px;color:var(--gold-soft);margin:16px 0 4px}
+.note{font-size:15px;line-height:1.8;color:rgba(255,255,255,.79)}
+.note p{max-width:52em}
+.tpl{scroll-margin-top:24px}
 </style>
 </head>
 <body>
 
+<main>
 <section class="hero">
   <div class="inner">
+    <nav class="crumbs" aria-label="현재 위치"><a href="/">홈</a> › <a href="/shop.html">서비스·가격</a> › <span aria-current="page">홈페이지 템플릿</span></nav>
     <p class="eyebrow">NOAH TEMPLATE GALLERY</p>
-    <h1>스타일을 고르세요.<br><em class="grad">나머지는 노아가 합니다.</em></h1>
-    <p class="sub">아래 데모는 실제로 동작하는 템플릿입니다. 마음에 드는 스타일을 고르면 — 브랜드 컬러·카피·사진만 바꿔 그대로 당신의 사이트가 됩니다.</p>
+    <h1>업종별 홈페이지 템플릿<br><em class="grad">어떤 기능이 필요하세요?</em></h1>
+    <p class="sub">상담 신청부터 체험 예약까지, 시안 5종을 직접 눌러 비교해 보세요.<br>제작비는 공급가 149,000원, 부가세 포함 163,900원입니다. <a href="#choose">선택 기준과 제작 범위</a></p>
   </div>
 </section>
 
 <div class="inner">
   <div class="grid">
 
-    <article class="tpl">
+    <article class="tpl" id="t-01">
       <div class="tpl-cover" style="background:linear-gradient(135deg,#0e141d,#1d3a32)"><small>T-01 · STORYTELLING</small>🛡️</div>
       <div class="tpl-body">
         <h2>스토리텔링형 — 온담 (보험설계사)</h2>
@@ -76,7 +95,7 @@ footer a{color:var(--gold-soft);text-decoration:underline}
       </div>
     </article>
 
-    <article class="tpl">
+    <article class="tpl" id="t-02">
       <div class="tpl-cover" style="background:linear-gradient(135deg,#F7F4EF,#DDD3C2)"><small style="color:#4A453D">T-02 · PREMIUM MEDICAL</small>🏛️</div>
       <div class="tpl-body">
         <h2>프리미엄 메디컬 — 르블랑 (성형외과·피부과)</h2>
@@ -89,7 +108,7 @@ footer a{color:var(--gold-soft);text-decoration:underline}
       </div>
     </article>
 
-    <article class="tpl">
+    <article class="tpl" id="t-03">
       <div class="tpl-cover" style="background:linear-gradient(135deg,#FFE29A,#2E5BFF 78%)"><small style="color:#16203A">T-03 · BRIGHT EDUCATION</small>📐</div>
       <div class="tpl-body">
         <h2>밝은 교육형 — 새길수학 (학원)</h2>
@@ -102,7 +121,7 @@ footer a{color:var(--gold-soft);text-decoration:underline}
       </div>
     </article>
 
-    <article class="tpl">
+    <article class="tpl" id="t-04">
       <div class="tpl-cover" style="background:linear-gradient(135deg,#E2F2F0,#0F7C7A 85%)"><small style="color:#0E2230">T-04 · CLEAN MEDICAL</small>🩺</div>
       <div class="tpl-body">
         <h2>클린 메디컬 — 맑은결내과 (내과·검진)</h2>
@@ -115,7 +134,7 @@ footer a{color:var(--gold-soft);text-decoration:underline}
       </div>
     </article>
 
-    <article class="tpl">
+    <article class="tpl" id="t-05">
       <div class="tpl-cover" style="background:linear-gradient(135deg,#F4EFE8,#B8674F 90%)"><small style="color:#2A2420">T-05 · WELLNESS STUDIO</small>🧘</div>
       <div class="tpl-body">
         <h2>웰니스 스튜디오 — 느린숨 필라테스</h2>
@@ -134,17 +153,27 @@ footer a{color:var(--gold-soft);text-decoration:underline}
         <h2>다음 템플릿 준비 중</h2>
         <p>요식업 · 쇼핑몰 등 업종별 특화 템플릿이 차례로 추가됩니다.</p>
         <div class="tpl-tags"><span>준비 중</span></div>
-        <div class="tpl-cta"><a class="tpl-view" href="#" onclick="return false">준비 중</a></div>
+        <div class="tpl-cta"><span class="tpl-view">준비 중</span></div>
       </div>
     </article>
 
   </div>
 
-  <p class="note">💡 모든 데모의 인물·수치·후기는 예시입니다. 템플릿형 홈페이지 제작은 <b>공급가 149,000원(부가세 포함 163,900원) · 7일 완성</b> — 모바일 반응형, SEO 기본 설정, 1년 호스팅 포함. <a href="../shop.html#p-homepage">상품 자세히 보기 →</a></p>
+  <section class="note" id="choose" aria-labelledby="choose-title">
+    <h2 id="choose-title">홈페이지 시안 선택과 제작 비용</h2>
+    <h3>상담을 많이 받으려면 어떤 시안이 좋을까요?</h3>
+    <p>상담 전 경력과 업무 방식을 보여 주려면 <a href="#t-01">온담</a>을, 진료 분야별로 예약을 받으려면 <a href="#t-02">르블랑</a>을 살펴보세요. 방문 전에 검진 절차와 비용을 안내하려면 <a href="#t-04">맑은결내과</a>가 적합합니다.</p>
+    <h3>학원과 스튜디오는 어디를 비교하나요?</h3>
+    <p><a href="#t-03">새길수학</a>에서 수강 정보를 확인하고, <a href="#t-05">느린숨 필라테스</a>에서는 요일별 시간표에서 체험 예약까지 직접 눌러 보세요. 데모에 쓰인 인물과 수치, 후기는 모두 예시입니다.</p>
+    <h3>제작비 149,000원에 무엇이 포함되나요?</h3>
+    <p>시안 2개, 수정 5회, 모바일 반응형 구성, 기본 검색 설정, 1년 호스팅과 1년간의 텍스트 수정이 포함됩니다. 작업 기간은 7일이며 부가세 14,900원을 더한 결제액은 163,900원입니다. 필요한 예약·결제 연동 범위는 주문 전에 확인하세요.</p>
+    <p style="margin-top:16px"><a href="/guide/preparation-checklist.html">준비할 자료</a> · <a href="/guide/contract-clauses.html">계약 전 점검표</a> · <a href="/shop.html#p-homepage">제작 상품 보기 →</a></p>
+  </section>
 </div>
+</main>
 
 <footer>
-  <a href="../index.html">← noahgroup.co.kr 메인으로</a>
+  <a href="/">← noahgroup.co.kr 메인으로</a>
 </footer>
 
 </body>
