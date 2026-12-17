@@ -42,7 +42,7 @@
       return line;
     }
     if (hasAdProvider) note('더 나은 고객 경험을 위해 쿠키를 허용해 주세요!', 'cookie-lead');
-    note(hasAdProvider ? '선택 쿠키로 광고 성과를 측정하고 맞춤 광고를 제공해요. 거절해도 문의와 주문이 가능해요.' : '현재 광고 성과 측정용 쿠키는 사용하지 않아요.', 'cookie-purpose');
+    else note('현재 광고 성과 측정용 쿠키는 사용하지 않아요.', 'cookie-purpose');
     if (privacy && (adChoice === 'yes' || adChoice === 'no')) {
       note(adChoice === 'yes' ? '현재 동의한 상태예요.' : '현재 거절한 상태예요.', 'cookie-status');
     }
