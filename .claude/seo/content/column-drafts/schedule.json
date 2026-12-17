@@ -248,6 +248,14 @@
     "travel-agency-marketing",
     "banner-ad"
    ]
+  },
+  {
+   "date": "2026-12-17",
+   "slugs": [
+    "karaoke-marketing",
+    "matchmaking-marketing",
+    "music-copyright"
+   ]
   }
  ],
  "published": {
@@ -363,7 +371,10 @@
   "wine-shop-marketing": "2026-12-15",
   "coupon-marketing": "2026-12-16",
   "travel-agency-marketing": "2026-12-16",
-  "banner-ad": "2026-12-16"
+  "banner-ad": "2026-12-16",
+  "karaoke-marketing": "2026-12-17",
+  "matchmaking-marketing": "2026-12-17",
+  "music-copyright": "2026-12-17"
  },
  "rewrite_batches": [
   {

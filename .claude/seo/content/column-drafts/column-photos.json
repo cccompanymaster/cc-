@@ -2,6 +2,8 @@
   "default": "consultation",
   "overrides": {
     "homepage-blog": "editorial",
+    "karaoke-marketing": "storefront",
+    "music-copyright": "legal",
     "coupon-marketing": "shop-marketing",
     "banner-ad": "local-search",
     "price-display-rules": "restaurant",
