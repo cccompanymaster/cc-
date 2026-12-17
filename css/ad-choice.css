@@ -1,6 +1,86 @@
-#cc-ad-choice { padding: 16px 18px; color: #19212a; background: #fff; font: 14px/1.55 system-ui, sans-serif; text-align: left; border: 1px solid #d4d6d9; border-radius: 12px; }
-#cc-ad-choice.ad-choice-banner { position: fixed; right: 16px; bottom: max(82px, env(safe-area-inset-bottom)); z-index: 999; width: min(380px, calc(100vw - 32px)); box-shadow: 0 6px 28px #12182024; }
-#cc-ad-choice p { margin: 0 0 8px; color: inherit; }
-#cc-ad-choice button { margin: 3px 6px 2px 0; padding: 6px 10px; background: #fff; color: #17202b; border: 1px solid #67707a; border-radius: 6px; cursor: pointer; font: inherit; }
-#cc-ad-choice button:disabled { opacity: .65; cursor: default; }
-#cc-ad-choice a { display: inline-block; color: #344455; text-decoration: underline; font-size: 12px; }
+#cc-ad-choice {
+  --cookie-accent: #70501b;
+  --cookie-tint: #fff5de;
+  --cookie-border: #e0c58c;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  padding: 16px 18px 18px;
+  color: #202631;
+  background: #fff;
+  border: 1px solid #e3e6ec;
+  border-radius: 22px;
+  font: 14px/1.5 "Pretendard Variable", Pretendard, -apple-system, system-ui, sans-serif;
+  letter-spacing: -.025em;
+  text-align: left;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+#cc-ad-choice.ad-choice-settings { max-width: 480px; margin: 16px 0; }
+#cc-ad-choice.ad-choice-banner {
+  position: fixed;
+  z-index: 999;
+  left: max(18px, env(safe-area-inset-left, 0px));
+  bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+  width: min(384px, calc(100vw - 36px));
+  max-height: calc(100vh - 108px);
+  max-height: calc(100dvh - 108px - env(safe-area-inset-bottom, 0px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  box-shadow: 0 8px 32px #1820361c, 0 2px 6px #18203608;
+}
+#cc-ad-choice .cookie-title {
+  display: flex; align-items: center; gap: 8px;
+  margin: 0; color: #202631; font: inherit; font-weight: 800; font-size: 18px;
+}
+#cc-ad-choice .cookie-title::before {
+  content: ""; flex: none; width: 34px; height: 34px;
+  background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Cpath d=%22M23 4A16.5 16.5 0 1 0 36 19q-6 1-7-5-7 0-6-10Z%22 fill=%22%23ffcf80%22 stroke=%22%238d4c23%22 stroke-width=%221.8%22 stroke-linejoin=%22round%22/%3E%3Cg fill=%22%23975227%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%222.4%22/%3E%3Ccircle cx=%2211%22 cy=%2229%22 r=%221.7%22/%3E%3Ccircle cx=%2228%22 cy=%2228%22 r=%222.4%22/%3E%3Ccircle cx=%2221%22 cy=%2232%22 r=%221.6%22/%3E%3Ccircle cx=%2235%22 cy=%2210%22 r=%221.8%22/%3E%3Ccircle cx=%2229%22 cy=%225%22 r=%222.1%22/%3E%3C/g%3E%3Cg fill=%22%234b2719%22%3E%3Ccircle cx=%2213%22 cy=%2219%22 r=%221.7%22/%3E%3Ccircle cx=%2225%22 cy=%2219%22 r=%221.7%22/%3E%3C/g%3E%3Cpath d=%22M16.5 22q2.5 4 5 0%22 stroke=%22%234b2719%22 stroke-width=%221.7%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M9.5 22h2m14 0h2%22 stroke=%22%23f38d72%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3C/svg%3E") center / contain no-repeat;
+}
+#cc-ad-choice a {
+  grid-area: 1 / 2; justify-self: end; padding: 6px 0;
+  color: #535e72; font: inherit; font-size: 12px; text-decoration: underline; text-underline-offset: 3px;
+}
+#cc-ad-choice p {
+  grid-column: 1 / -1; padding: 0; margin: 0; color: #535e72;
+  font: inherit; font-size: 13px; text-wrap: pretty;
+}
+#cc-ad-choice .cookie-lead { font-size: 15px; font-weight: 700; color: #202631; text-wrap: balance; }
+#cc-ad-choice button {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  min-width: 0; min-height: 44px; margin: 4px 0 0; padding: 8px;
+  font: inherit; font-weight: 700; font-size: 15px; cursor: pointer;
+  color: #394456; background: #f3f5f8; border: 1px solid #d9dfe7; border-radius: 14px;
+}
+#cc-ad-choice button[data-choice="yes"] {
+  color: var(--cookie-accent); background: var(--cookie-tint); border-color: var(--cookie-border);
+}
+#cc-ad-choice button::before {
+  content: ""; box-sizing: border-box; width: 12px; height: 12px;
+  background: linear-gradient(currentColor 0 0) center / 100% 2px no-repeat,
+    linear-gradient(currentColor 0 0) center / 2px 100% no-repeat;
+  transform: rotate(45deg);
+}
+#cc-ad-choice button[data-choice="yes"]::before {
+  width: 8px; height: 13px; margin-top: -3px;
+  background: none; border: solid currentColor; border-width: 0 2px 2px 0;
+}
+#cc-ad-choice button:disabled { cursor: default; border-color: currentColor; }
+#cc-ad-choice button:enabled:hover { border-color: currentColor; }
+#cc-ad-choice button:active { filter: brightness(.95); }
+#cc-ad-choice :focus-visible { outline: 3px solid #304e97; outline-offset: 2px; }
+#cc-ad-choice [role="alert"] { color: #a52914; }
+@media (max-width: 1024px) {
+  #cc-ad-choice.ad-choice-banner {
+    left: max(12px, env(safe-area-inset-left, 0px)); right: auto;
+    width: min(384px, calc(100% - 24px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
+    bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+  }
+}
+@media (max-width: 380px) {
+  #cc-ad-choice { padding: 12px 14px 14px; gap: 6px; }
+  #cc-ad-choice .cookie-title { font-size: 16px; gap: 6px; }
+  #cc-ad-choice .cookie-lead { font-size: 14px; }
+}

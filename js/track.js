@@ -20,16 +20,47 @@
     var privacy = /\/privacy(?:\.html|\/)?$/.test(location.pathname);
     if ((!hasAdProvider || adChoice) && !privacy) return;
     if (document.getElementById('cc-ad-choice')) return;
+    if (!document.getElementById('cc-ad-choice-style')) {
+      var style = document.createElement('link'); style.id = 'cc-ad-choice-style';
+      style.rel = 'stylesheet'; style.href = '/css/ad-choice.css?v=04832b82'; document.head.appendChild(style);
+    }
     var panel = document.createElement('section'); panel.id = 'cc-ad-choice';
-    panel.setAttribute('aria-label', '선택 광고 측정');
-    var p = document.createElement('p');
-    p.textContent = !hasAdProvider ? '현재 연결된 선택 광고 픽셀이 없습니다.' : '선택 광고 측정: '+(adChoice === 'yes' ? '허용 중' : '허용 안 함')+'. 거절해도 서비스를 이용할 수 있습니다. 개인정보처리방침에서 언제든 변경할 수 있습니다.';
-    panel.appendChild(p);
-    if (hasAdProvider) [['yes','광고 측정 허용'],['no','광고 측정 거절']].forEach(function(item) {
-      var b = document.createElement('button'); b.type='button'; b.textContent=item[1]; b.disabled=adChoice===item[0];
+    panel.className = privacy ? 'ad-choice-settings' : 'ad-choice-banner';
+    panel.setAttribute('aria-labelledby', 'cookie-title');
+    var title = document.createElement('strong');
+    title.id = 'cookie-title'; title.className = 'cookie-title'; title.textContent = '쿠키 허용';
+    panel.appendChild(title);
+    if (!privacy) {
+      var policy = document.createElement('a');
+      policy.href = '/privacy.html#cookie-settings'; policy.textContent = '개인정보처리방침';
+      panel.appendChild(policy);
+    }
+    function note(message, className) {
+      var line = document.createElement('p');
+      line.className = className; line.textContent = message;
+      panel.appendChild(line);
+      return line;
+    }
+    if (hasAdProvider) note('더 나은 고객 경험을 위해 쿠키를 허용해 주세요!', 'cookie-lead');
+    note(hasAdProvider ? '선택 쿠키로 광고 성과를 측정하고 맞춤 광고를 제공해요. 거절해도 문의와 주문이 가능해요.' : '현재 광고 성과 측정용 쿠키는 사용하지 않아요.', 'cookie-purpose');
+    if (privacy && (adChoice === 'yes' || adChoice === 'no')) {
+      note(adChoice === 'yes' ? '현재 동의한 상태예요.' : '현재 거절한 상태예요.', 'cookie-status');
+    }
+    var error;
+    if (hasAdProvider) [['yes', '동의'], ['no', '거절']].forEach(function(item) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = item[1]; b.disabled = adChoice === item[0];
+      b.setAttribute('data-choice', item[0]);
+      if (privacy) b.setAttribute('aria-pressed', String(b.disabled));
       b.onclick = function () {
         try { localStorage.setItem(adConsentKey, item[0]); }
-        catch (_) { p.textContent = '선택을 저장하지 못했습니다. 브라우저의 저장 설정을 확인해 주세요.'; return; }
+        catch (_) {
+          if (!error) {
+            error = note('선택을 저장하지 못했어요. 브라우저의 사이트 데이터 설정을 확인해 주세요.', 'cookie-error');
+            error.setAttribute('role', 'alert');
+          }
+          return;
+        }
         var withdraw = adChoice === 'yes' && item[0] === 'no';
         adChoice = item[0];
         if (withdraw) { location.reload(); return; }
@@ -39,14 +70,7 @@
       };
       panel.appendChild(b);
     });
-    if (!document.getElementById('cc-ad-choice-style')) {
-      var style = document.createElement('link'); style.id = 'cc-ad-choice-style';
-      style.rel = 'stylesheet'; style.href = '/css/ad-choice.css'; document.head.appendChild(style);
-    }
-    var policy = document.createElement('a'); policy.href = '/privacy.html'; policy.textContent = '개인정보처리방침';
-    if (!privacy) panel.appendChild(policy);
-    panel.className = privacy ? 'ad-choice-settings' : 'ad-choice-banner';
-    (document.querySelector('main') || document.body).appendChild(panel);
+    (privacy && document.getElementById('cookie-settings') || document.querySelector('main') || document.body).appendChild(panel);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',showAdChoice,{once:true}); else showAdChoice();
 

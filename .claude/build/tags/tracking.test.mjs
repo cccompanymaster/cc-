@@ -60,7 +60,7 @@ test('첫 선택은 문의 입력을 보존하고 유입 페이지 조회를 한
   for (const allow of [false,true]) {
     const b=browser(null);
     b.context.location.reload=()=>assert.fail('동의 선택 시 폼을 새로고침했습니다.');
-    b.choose(allow ? '광고 측정 허용' : '광고 측정 거절');
+    b.choose(allow ? '동의' : '거절');
     assert.equal(b.scripts.length,allow ? 1 : 0);
     assert.deepEqual(b.posts.map(x=>x[1].body),['view|naver_ad']);
   }
