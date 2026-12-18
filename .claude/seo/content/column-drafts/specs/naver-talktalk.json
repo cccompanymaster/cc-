@@ -108,7 +108,8 @@
   "smart-place-register.html",
   "kakao-channel-marketing.html",
   "../guide/kakao-chat-button.html",
-  "sms-marketing-rules.html"
+  "sms-marketing-rules.html",
+  "qr-code-marketing.html"
  ],
  "sources": [
   {

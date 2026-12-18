@@ -2,6 +2,7 @@
   "default": "consultation",
   "overrides": {
     "homepage-blog": "editorial",
+    "signboard-marketing": "creative",
     "karaoke-marketing": "storefront",
     "music-copyright": "legal",
     "coupon-marketing": "shop-marketing",

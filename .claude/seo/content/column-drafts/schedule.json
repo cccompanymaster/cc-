@@ -256,6 +256,14 @@
     "matchmaking-marketing",
     "music-copyright"
    ]
+  },
+  {
+   "date": "2026-12-18",
+   "slugs": [
+    "qr-code-marketing",
+    "butcher-shop-marketing",
+    "signboard-marketing"
+   ]
   }
  ],
  "published": {
@@ -374,7 +382,10 @@
   "banner-ad": "2026-12-16",
   "karaoke-marketing": "2026-12-17",
   "matchmaking-marketing": "2026-12-17",
-  "music-copyright": "2026-12-17"
+  "music-copyright": "2026-12-17",
+  "qr-code-marketing": "2026-12-18",
+  "butcher-shop-marketing": "2026-12-18",
+  "signboard-marketing": "2026-12-18"
  },
  "rewrite_batches": [
   {
