@@ -10,12 +10,12 @@
     meta: '', // Meta 픽셀 ID
     kakao: '', // 카카오 픽셀 & SDK Track ID
     karrot: '', // 당근 전환 추적 코드 ID
-    clarity: '' // Microsoft Clarity 프로젝트 ID
+    clarity: 'zuw0oy98rm' // Microsoft Clarity 프로젝트 ID
   };
   // 철회할 때만 이전 SDK를 종료하기 위해 새로고침합니다. 첫 선택은 현재 페이지에서 적용합니다.
   var adConsentKey = 'cc_ad_measure_v1', adChoice = '', adNames = ['naver', 'meta', 'kakao', 'karrot'];
   try { adChoice = localStorage.getItem(adConsentKey) || ''; } catch (_) {}
-  var hasAdProvider = adNames.some(function(k) { return Boolean(TAG_IDS[k]); });
+  var hasAdProvider = !!TAG_IDS.clarity || adNames.some(function(k) { return Boolean(TAG_IDS[k]); });
   function showAdChoice() {
     var privacy = /\/privacy(?:\.html|\/)?$/.test(location.pathname);
     if ((!hasAdProvider || adChoice) && !privacy) return;
@@ -41,7 +41,7 @@
       panel.appendChild(line);
       return line;
     }
-    if (hasAdProvider) note('더 나은 고객 경험을 위해 쿠키를 허용해 주세요!', 'cookie-lead');
+    if (hasAdProvider) note('더 나은 고객 경험을 위해 화면 이용 분석과 광고 효과 측정에 쿠키를 허용해 주세요.', 'cookie-lead');
     else note('현재 광고 성과 측정용 쿠키는 사용하지 않아요.', 'cookie-purpose');
     if (privacy && (adChoice === 'yes' || adChoice === 'no')) {
       note(adChoice === 'yes' ? '현재 동의한 상태예요.' : '현재 거절한 상태예요.', 'cookie-status');
@@ -94,6 +94,10 @@
   function startAds() {
     if (adChoice !== 'yes' || adsStarted) return;
     adsStarted = true;
+    if (TAG_IDS.clarity && /^(www\.)?noahgroup\.co\.kr$/.test(location.hostname) &&
+        !/^\/(?:privacy|terms|admin|404)(?:\.html|\/|$)/.test(location.pathname)) {
+      load('/js/experience.js?v=d37573026d&project=' + encodeURIComponent(TAG_IDS.clarity));
+    }
     if (TAG_IDS.naver) load('https://wcs.naver.net/wcslog.js', function () {
       window.wcs_add = window.wcs_add || {};
       window.wcs_add.wa = TAG_IDS.naver;
@@ -124,12 +128,7 @@
     });
   }
   startAds();
-  if (TAG_IDS.clarity) {
-    window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
-    load('https://www.clarity.ms/tag/' + encodeURIComponent(TAG_IDS.clarity));
-  }
-
-  // 운영 집계에는 고정된 분류 두 개만 전송합니다. 쿠키와 이전 페이지 주소도 보내지 않습니다.
+  // Clarity starts from the same explicit choice as the cookie panel.
   var siteHost = /^(www\.)?noahgroup\.co\.kr$/;
   var canCount = siteHost.test(location.hostname) && !navigator.webdriver &&
     navigator.globalPrivacyControl !== true && navigator.doNotTrack !== '1' &&
