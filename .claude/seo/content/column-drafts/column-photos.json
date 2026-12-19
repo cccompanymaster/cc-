@@ -2,6 +2,8 @@
   "default": "consultation",
   "overrides": {
     "homepage-blog": "editorial",
+    "pest-control-marketing": "planning",
+    "card-payment-rules": "tax",
     "signboard-marketing": "creative",
     "karaoke-marketing": "storefront",
     "music-copyright": "legal",
