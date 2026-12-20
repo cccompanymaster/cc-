@@ -272,6 +272,14 @@
     "massage-shop-marketing",
     "card-payment-rules"
    ]
+  },
+  {
+   "date": "2026-12-20",
+   "slugs": [
+    "screen-golf-marketing",
+    "sangjo-marketing",
+    "kakao-gift-shop"
+   ]
   }
  ],
  "published": {
@@ -396,7 +404,10 @@
   "signboard-marketing": "2026-12-18",
   "pest-control-marketing": "2026-12-19",
   "massage-shop-marketing": "2026-12-19",
-  "card-payment-rules": "2026-12-19"
+  "card-payment-rules": "2026-12-19",
+  "screen-golf-marketing": "2026-12-20",
+  "sangjo-marketing": "2026-12-20",
+  "kakao-gift-shop": "2026-12-20"
  },
  "rewrite_batches": [
   {

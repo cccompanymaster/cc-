@@ -2,6 +2,8 @@
   "default": "consultation",
   "overrides": {
     "homepage-blog": "editorial",
+    "screen-golf-marketing": "fitness",
+    "kakao-gift-shop": "commerce",
     "pest-control-marketing": "planning",
     "card-payment-rules": "tax",
     "signboard-marketing": "creative",
