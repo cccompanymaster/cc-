@@ -2622,5 +2622,29 @@
 "pub": "2026-12-20",
 "mod": "2026-12-20",
 "faq": 3
+},
+{
+"url": "column/pc-cafe-marketing.html",
+"title": "PC방 마케팅 — 청소년 이용 시간과 요금 안내",
+"lang": "ko",
+"pub": "2026-12-21",
+"mod": "2026-12-21",
+"faq": 3
+},
+{
+"url": "column/food-truck-marketing.html",
+"title": "푸드트럭 마케팅 — 영업 장소와 신고 안내",
+"lang": "ko",
+"pub": "2026-12-21",
+"mod": "2026-12-21",
+"faq": 3
+},
+{
+"url": "column/membership-refund.html",
+"title": "회원권 환불 — 선결제 상품의 해지와 환불 기준",
+"lang": "ko",
+"pub": "2026-12-21",
+"mod": "2026-12-21",
+"faq": 3
 }
 ]

@@ -2,6 +2,9 @@
   "default": "consultation",
   "overrides": {
     "homepage-blog": "editorial",
+    "pc-cafe-marketing": "storefront",
+    "food-truck-marketing": "restaurant",
+    "membership-refund": "legal",
     "screen-golf-marketing": "fitness",
     "kakao-gift-shop": "commerce",
     "pest-control-marketing": "planning",

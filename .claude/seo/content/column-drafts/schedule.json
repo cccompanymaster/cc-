@@ -280,6 +280,14 @@
     "sangjo-marketing",
     "kakao-gift-shop"
    ]
+  },
+  {
+   "date": "2026-12-21",
+   "slugs": [
+    "pc-cafe-marketing",
+    "food-truck-marketing",
+    "membership-refund"
+   ]
   }
  ],
  "published": {
@@ -407,7 +415,10 @@
   "card-payment-rules": "2026-12-19",
   "screen-golf-marketing": "2026-12-20",
   "sangjo-marketing": "2026-12-20",
-  "kakao-gift-shop": "2026-12-20"
+  "kakao-gift-shop": "2026-12-20",
+  "pc-cafe-marketing": "2026-12-21",
+  "food-truck-marketing": "2026-12-21",
+  "membership-refund": "2026-12-21"
  },
  "rewrite_batches": [
   {
