@@ -49,7 +49,7 @@ export function dashboard(range, stats) {
   .cards{margin-top:20px}.card{background:white;border:1px solid #dbe0e4;border-radius:12px;flex:1 1 165px;padding:16px}.card p{font-weight:650}.card b{display:block;font-size:31px;line-height:1.35;color:#154c47}.card small{font-size:12px}
   .table{overflow-x:auto;background:white;border:1px solid #dbe0e4;border-radius:10px}table{width:100%;border-collapse:collapse;text-align:right}th,td{padding:9px 12px;border-bottom:1px solid #e4e7eb;white-space:nowrap}thead th{background:#eaf0ef;color:#344b4b;font-size:14px}th:first-child{text-align:left}tbody th{font-weight:550}.note{font-size:14px}.summary{margin:12px 0 0}
   @media(max-width:580px){header div,main{padding-left:14px;padding-right:14px}.cards{display:grid;grid-template-columns:1fr 1fr}.card{padding:10px}.table{font-size:14px}th,td{padding:8px}.card small{font-size:11px}}
-  </style></head><body><header><div><strong>노아그룹 관리자</strong><a href="/admin/">칼럼 관리</a></div></header>
+  </style></head><body><header><div><strong>노아그룹 관리자</strong><a href="/admin/traffic/google">구글 색인</a><a href="/admin/">칼럼 관리</a></div></header>
   <main><h1>유입·전환 통계</h1><p>noahgroup.co.kr · 한국 시간 기준</p>
   <form method="get"><label>시작일<input type="date" name="from" required value="${range.from}" max="${range.today}"></label><label>종료일<input type="date" name="to" required value="${range.to}" max="${range.today}"></label><button>기간 적용</button></form>
   <nav class="ranges" aria-label="기간 바로가기">${[1,7,30].map(rangeLink).join('')}</nav><section class="cards" aria-label="선택 기간 합계">${cards}</section>

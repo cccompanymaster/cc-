@@ -3,6 +3,7 @@
   <channel>
     <title>노아 홈페이지 제작 가이드</title>
     <link>https://noahgroup.co.kr/guide/</link>
+    <atom:link rel="hub" href="https://pubsubhubbub.appspot.com/" />
     <atom:link href="https://noahgroup.co.kr/feed-guide.xml" rel="self" type="application/rss+xml"/>
     <description>홈페이지 제작 비용·계약·SEO·AEO — 103편의 실전 제작 가이드.</description>
     <language>ko-KR</language>

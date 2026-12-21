@@ -65,9 +65,10 @@ export default {
       await env.COUNTERS.getByName('group').record(event, source);
       return reply(null, 204);
     }
-    if (!['/admin/traffic','/admin/traffic/','/admin/traffic/data'].includes(u.pathname)) return reply(null, 404);
+    if (!['/admin/traffic','/admin/traffic/','/admin/traffic/data','/admin/traffic/google'].includes(u.pathname)) return reply(null, 404);
     if (request.method !== 'GET') return reply(null, 405, {Allow:'GET'});
     if (!await authorized(request, env)) return reply('노아그룹 통계는 운영자 인증 후 열립니다. Cloudflare Access 로그인과 이 앱의 운영자 권한을 확인해 주세요.', 403, {'Content-Type':'text/plain; charset=utf-8'});
+    if (u.pathname === '/admin/traffic/google') return env.SEARCH.fetch('https://search.internal/' + u.search);
     const range = rangeOf(u.searchParams);
     if (!range) return reply('시작일부터 종료일까지 최대 366일을 선택해 주세요. 종료일은 오늘까지 선택할 수 있습니다.', 400, {'Content-Type':'text/plain; charset=utf-8'});
     const stats = await env.COUNTERS.getByName('group').summary(range.from, range.to);

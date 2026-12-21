@@ -3,6 +3,7 @@
   <channel>
     <title>노아 — 마케팅 칼럼·제작 가이드·아티클</title>
     <link>https://noahgroup.co.kr/</link>
+    <atom:link rel="hub" href="https://pubsubhubbub.appspot.com/" />
     <atom:link href="https://noahgroup.co.kr/feed.xml" rel="self" type="application/rss+xml"/>
     <description>블로그마케팅·병원마케팅·플레이스·체험단·홈페이지 제작 — 노아의 전체 발행 글.</description>
     <language>ko-KR</language>

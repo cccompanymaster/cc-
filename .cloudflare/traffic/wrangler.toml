@@ -18,3 +18,8 @@ new_sqlite_classes = ["TrafficCounters"]
 
 [observability]
 enabled = false
+
+[[services]]
+binding = "SEARCH"
+service = "cc-search-monitor"
+entrypoint = "GroupReport"

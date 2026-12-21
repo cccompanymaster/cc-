@@ -3,6 +3,7 @@
   <channel>
     <title>노아 아티클</title>
     <link>https://noahgroup.co.kr/articles/</link>
+    <atom:link rel="hub" href="https://pubsubhubbub.appspot.com/" />
     <atom:link href="https://noahgroup.co.kr/feed-articles.xml" rel="self" type="application/rss+xml"/>
     <description>네이버 블로그 상위노출·플레이스·의료광고·바이럴·SEO — 노아의 마케팅 실전 인사이트.</description>
     <language>ko-KR</language>

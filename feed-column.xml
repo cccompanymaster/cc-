@@ -3,6 +3,7 @@
   <channel>
     <title>노아 마케팅 칼럼</title>
     <link>https://noahgroup.co.kr/column/</link>
+    <atom:link rel="hub" href="https://pubsubhubbub.appspot.com/" />
     <atom:link href="https://noahgroup.co.kr/feed-column.xml" rel="self" type="application/rss+xml"/>
     <description>상위노출 로직부터 업종별 마케팅 전략, 의료광고법까지 — 실행사 노아가 직접 씁니다.</description>
     <language>ko-KR</language>
