@@ -2,6 +2,8 @@
   "default": "consultation",
   "overrides": {
     "homepage-blog": "editorial",
+    "tattoo-shop-marketing": "creative",
+    "live-commerce": "social-video",
     "pc-cafe-marketing": "storefront",
     "food-truck-marketing": "restaurant",
     "membership-refund": "legal",

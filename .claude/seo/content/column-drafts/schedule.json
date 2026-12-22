@@ -288,6 +288,14 @@
     "food-truck-marketing",
     "membership-refund"
    ]
+  },
+  {
+   "date": "2026-12-22",
+   "slugs": [
+    "medical-tourism-marketing",
+    "tattoo-shop-marketing",
+    "live-commerce"
+   ]
   }
  ],
  "published": {
@@ -418,7 +426,10 @@
   "kakao-gift-shop": "2026-12-20",
   "pc-cafe-marketing": "2026-12-21",
   "food-truck-marketing": "2026-12-21",
-  "membership-refund": "2026-12-21"
+  "membership-refund": "2026-12-21",
+  "medical-tourism-marketing": "2026-12-22",
+  "tattoo-shop-marketing": "2026-12-22",
+  "live-commerce": "2026-12-22"
  },
  "rewrite_batches": [
   {
