@@ -2,6 +2,9 @@
   "default": "consultation",
   "overrides": {
     "homepage-blog": "editorial",
+    "swim-school-marketing": "fitness",
+    "guesthouse-marketing": "storefront",
+    "customer-data-crm": "security",
     "tattoo-shop-marketing": "creative",
     "live-commerce": "social-video",
     "pc-cafe-marketing": "storefront",

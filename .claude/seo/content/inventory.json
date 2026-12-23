@@ -2670,5 +2670,29 @@
 "pub": "2026-12-22",
 "mod": "2026-12-22",
 "faq": 3
+},
+{
+"url": "column/swim-school-marketing.html",
+"title": "수영장 마케팅 — 안전요원과 강습 안내",
+"lang": "ko",
+"pub": "2026-12-23",
+"mod": "2026-12-23",
+"faq": 3
+},
+{
+"url": "column/guesthouse-marketing.html",
+"title": "게스트하우스 마케팅 — 외국인관광 도시민박업 기준",
+"lang": "ko",
+"pub": "2026-12-23",
+"mod": "2026-12-23",
+"faq": 3
+},
+{
+"url": "column/customer-data-crm.html",
+"title": "고객 명부 관리 — 단골 데이터 모으고 지키기",
+"lang": "ko",
+"pub": "2026-12-23",
+"mod": "2026-12-23",
+"faq": 3
 }
 ]

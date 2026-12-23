@@ -296,6 +296,14 @@
     "tattoo-shop-marketing",
     "live-commerce"
    ]
+  },
+  {
+   "date": "2026-12-23",
+   "slugs": [
+    "swim-school-marketing",
+    "guesthouse-marketing",
+    "customer-data-crm"
+   ]
   }
  ],
  "published": {
@@ -429,7 +437,10 @@
   "membership-refund": "2026-12-21",
   "medical-tourism-marketing": "2026-12-22",
   "tattoo-shop-marketing": "2026-12-22",
-  "live-commerce": "2026-12-22"
+  "live-commerce": "2026-12-22",
+  "swim-school-marketing": "2026-12-23",
+  "guesthouse-marketing": "2026-12-23",
+  "customer-data-crm": "2026-12-23"
  },
  "rewrite_batches": [
   {
