@@ -304,6 +304,14 @@
     "guesthouse-marketing",
     "customer-data-crm"
    ]
+  },
+  {
+   "date": "2026-12-24",
+   "slugs": [
+    "clothing-store-marketing",
+    "secondhand-luxury-marketing",
+    "trademark-registration"
+   ]
   }
  ],
  "published": {
@@ -440,7 +448,10 @@
   "live-commerce": "2026-12-22",
   "swim-school-marketing": "2026-12-23",
   "guesthouse-marketing": "2026-12-23",
-  "customer-data-crm": "2026-12-23"
+  "customer-data-crm": "2026-12-23",
+  "clothing-store-marketing": "2026-12-24",
+  "secondhand-luxury-marketing": "2026-12-24",
+  "trademark-registration": "2026-12-24"
  },
  "rewrite_batches": [
   {

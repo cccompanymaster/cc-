@@ -2,6 +2,7 @@
   "default": "consultation",
   "overrides": {
     "homepage-blog": "editorial",
+    "secondhand-luxury-marketing": "commerce",
     "swim-school-marketing": "fitness",
     "guesthouse-marketing": "storefront",
     "customer-data-crm": "security",
