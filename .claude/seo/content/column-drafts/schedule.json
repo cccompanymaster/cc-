@@ -312,6 +312,14 @@
     "secondhand-luxury-marketing",
     "trademark-registration"
    ]
+  },
+  {
+   "date": "2026-12-25",
+   "slugs": [
+    "bookstore-marketing",
+    "health-supplement-ad",
+    "pet-cafe-marketing"
+   ]
   }
  ],
  "published": {
@@ -451,7 +459,10 @@
   "customer-data-crm": "2026-12-23",
   "clothing-store-marketing": "2026-12-24",
   "secondhand-luxury-marketing": "2026-12-24",
-  "trademark-registration": "2026-12-24"
+  "trademark-registration": "2026-12-24",
+  "bookstore-marketing": "2026-12-25",
+  "health-supplement-ad": "2026-12-25",
+  "pet-cafe-marketing": "2026-12-25"
  },
  "rewrite_batches": [
   {

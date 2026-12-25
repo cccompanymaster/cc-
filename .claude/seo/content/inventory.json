@@ -2718,5 +2718,29 @@
 "pub": "2026-12-24",
 "mod": "2026-12-24",
 "faq": 3
+},
+{
+"url": "column/bookstore-marketing.html",
+"title": "동네 서점 마케팅 — 도서정가제 안에서 하는 행사",
+"lang": "ko",
+"pub": "2026-12-25",
+"mod": "2026-12-25",
+"faq": 3
+},
+{
+"url": "column/health-supplement-ad.html",
+"title": "건강기능식품 광고 — 자율심의와 금지 표현",
+"lang": "ko",
+"pub": "2026-12-25",
+"mod": "2026-12-25",
+"faq": 3
+},
+{
+"url": "column/pet-cafe-marketing.html",
+"title": "애견카페 마케팅 — 동물전시업 등록과 위생 안내",
+"lang": "ko",
+"pub": "2026-12-25",
+"mod": "2026-12-25",
+"faq": 3
 }
 ]

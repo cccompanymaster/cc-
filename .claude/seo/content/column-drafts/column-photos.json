@@ -2,6 +2,7 @@
   "default": "consultation",
   "overrides": {
     "homepage-blog": "editorial",
+    "health-supplement-ad": "commerce",
     "secondhand-luxury-marketing": "commerce",
     "swim-school-marketing": "fitness",
     "guesthouse-marketing": "storefront",
