@@ -228,6 +228,17 @@
 @media(max-width:560px){.hero-actions .hero-glass-wrap{width:100%}}
 @media(prefers-reduced-motion:reduce){.hero-glass-wrap::before{animation:none}.btn-primary::before{transition:none}}
 </style>
+<style>
+.noah-guides{padding:clamp(46px,6vw,92px) clamp(20px,5vw,80px);background:#fbfaf7;color:#292622;word-break:keep-all;overflow-wrap:anywhere}
+.noah-guides>div{margin:auto;max-width:1160px}
+.noah-guides h2{font-size:clamp(26px,3vw,40px);letter-spacing:-.045em;font-weight:750;line-height:1.28;margin:0 0 32px}
+.noah-guides .guide-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,64px)}
+.noah-guides h3{font-size:18px;line-height:1.5;padding-top:14px;border-top:2px solid currentColor;margin:0 0 10px;font-weight:700}
+.noah-guides a{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #ddd8cf;color:#514b41;font-size:15px;line-height:1.5;min-height:46px;padding:10px 0;text-decoration:none}
+.noah-guides a span{color:#85622b}
+.noah-guides a:is(:hover,:focus-visible){color:#78521b;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px){.noah-guides .guide-cols{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <div id="noahIntro" aria-hidden="true">
@@ -1233,6 +1244,32 @@ h.getAnimations({subtree:true}).forEach(function(a){var t=a.effect&&a.effect.get
     </section>
 
     <!-- FAQ -->
+<section class="noah-guides" aria-labelledby="guide-heading">
+  <div>
+    <h2 id="guide-heading">Marketing in Korea</h2>
+    <div class="guide-cols">
+      <div>
+        <h3>Entering the market</h3>
+        <a href="/articles/korea-market-entry-naver-seo.html">Getting started with Naver SEO <span aria-hidden="true">→</span></a>
+        <a href="/articles/china-brand-korea-entry.html">Korean market entry for Chinese brands <span aria-hidden="true">→</span></a>
+        <a href="/articles/naver-vs-google-korea-search.html">Naver vs. Google in Korea <span aria-hidden="true">→</span></a>
+      </div>
+      <div>
+        <h3>Choosing a channel</h3>
+        <a href="/articles/how-to-advertise-in-korea-2026.html">Advertising in Korea <span aria-hidden="true">→</span></a>
+        <a href="/articles/korean-facebook-google-ads.html">Facebook and Google campaigns <span aria-hidden="true">→</span></a>
+        <a href="/articles/korean-influencer-kbeauty-marketing.html">K-beauty and influencer marketing <span aria-hidden="true">→</span></a>
+      </div>
+      <div>
+        <h3>Planning by industry</h3>
+        <a href="/articles/medical-tourism-korea-marketing.html">Medical tourism in Korea <span aria-hidden="true">→</span></a>
+        <a href="/articles/b2b-saas-marketing-korea.html">B2B SaaS go-to-market guide <span aria-hidden="true">→</span></a>
+        <a href="/authors/choi-daehyun.html">Meet the B2B author, Choi Daehyun <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
     <section id="faq" class="faq" aria-labelledby="faq-title">
       <div class="container">
         <div class="sec-head center">

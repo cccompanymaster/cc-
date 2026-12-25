@@ -1060,6 +1060,17 @@ footer .f-links{flex-wrap:wrap;gap:0 18px;max-width:900px;margin-left:auto;margi
 .faq-item>div>p{max-width:72ch}
 @media(max-width:640px){.st-tier-info span,.st-vat{font-size:12.5px}.st-cover-cat,.st-badge{font-size:12px}}
 </style>
+<style>
+.noah-guides{padding:clamp(46px,6vw,92px) clamp(20px,5vw,80px);background:#fbfaf7;color:#292622;word-break:keep-all;overflow-wrap:anywhere}
+.noah-guides>div{margin:auto;max-width:1160px}
+.noah-guides h2{font-size:clamp(26px,3vw,40px);letter-spacing:-.045em;font-weight:750;line-height:1.28;margin:0 0 32px}
+.noah-guides .guide-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,64px)}
+.noah-guides h3{font-size:18px;line-height:1.5;padding-top:14px;border-top:2px solid currentColor;margin:0 0 10px;font-weight:700}
+.noah-guides a{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #ddd8cf;color:#514b41;font-size:15px;line-height:1.5;min-height:46px;padding:10px 0;text-decoration:none}
+.noah-guides a span{color:#85622b}
+.noah-guides a:is(:hover,:focus-visible){color:#78521b;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px){.noah-guides .guide-cols{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <div id="noahIntro" aria-hidden="true">
@@ -1509,6 +1520,32 @@ for(var i=0;i<18;i++){var p=document.createElement('i'),a=Math.random()*6.283,r=
 </section>
 
 <!-- ═══════════════ 9. FAQ ═══════════════ -->
+<section class="noah-guides" aria-labelledby="guide-heading">
+  <div>
+    <h2 id="guide-heading">마케팅 실무 가이드</h2>
+    <div class="guide-cols">
+      <div>
+        <h3>홈페이지를 맡기기 전에</h3>
+        <a href="/guide/diy-vs-outsourcing.html">직접 만들까, 업체에 맡길까? <span aria-hidden="true">→</span></a>
+        <a href="/guide/contract-clauses.html">계약서에서 확인할 조항 <span aria-hidden="true">→</span></a>
+        <a href="/guide/source-code-ownership.html">제작 후 소스코드는 누구 소유일까? <span aria-hidden="true">→</span></a>
+      </div>
+      <div>
+        <h3>광고 소재를 만들 때</h3>
+        <a href="/column/blog-image-copyright.html">블로그 사진의 저작권 확인하기 <span aria-hidden="true">→</span></a>
+        <a href="/column/ai-image-ad.html">AI 이미지로 광고할 때 주의할 점 <span aria-hidden="true">→</span></a>
+        <a href="/column/discount-ad-rules.html">할인 가격을 표시하는 방법 <span aria-hidden="true">→</span></a>
+      </div>
+      <div>
+        <h3>검색부터 문의까지</h3>
+        <a href="/guide/google-search-console.html">구글 검색 등록과 색인 확인 <span aria-hidden="true">→</span></a>
+        <a href="/guide/naver-search-advisor.html">네이버 서치어드바이저 연결 <span aria-hidden="true">→</span></a>
+        <a href="/guide/ga4-cta-key-event.html">GA4로 문의 버튼 클릭 측정하기 <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="faq-section" id="faqSection">
   <div class="inner">
     <div class="faq-header fade-up">
