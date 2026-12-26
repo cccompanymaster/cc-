@@ -2742,5 +2742,29 @@
 "pub": "2026-12-25",
 "mod": "2026-12-25",
 "faq": 3
+},
+{
+"url": "column/open-chat-marketing.html",
+"title": "오픈채팅 마케팅 — 운영정책과 광고 기준",
+"lang": "ko",
+"pub": "2026-12-26",
+"mod": "2026-12-26",
+"faq": 3
+},
+{
+"url": "column/cosmetics-shop-marketing.html",
+"title": "화장품 쇼핑몰 마케팅 — 기능성 표시와 금지 표현",
+"lang": "ko",
+"pub": "2026-12-26",
+"mod": "2026-12-26",
+"faq": 3
+},
+{
+"url": "column/referral-marketing.html",
+"title": "지인 추천 이벤트 — 추천 보상의 기준과 개인정보",
+"lang": "ko",
+"pub": "2026-12-26",
+"mod": "2026-12-26",
+"faq": 3
 }
 ]

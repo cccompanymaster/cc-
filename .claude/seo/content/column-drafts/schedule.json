@@ -320,6 +320,14 @@
     "health-supplement-ad",
     "pet-cafe-marketing"
    ]
+  },
+  {
+   "date": "2026-12-26",
+   "slugs": [
+    "open-chat-marketing",
+    "cosmetics-shop-marketing",
+    "referral-marketing"
+   ]
   }
  ],
  "published": {
@@ -462,7 +470,10 @@
   "trademark-registration": "2026-12-24",
   "bookstore-marketing": "2026-12-25",
   "health-supplement-ad": "2026-12-25",
-  "pet-cafe-marketing": "2026-12-25"
+  "pet-cafe-marketing": "2026-12-25",
+  "open-chat-marketing": "2026-12-26",
+  "cosmetics-shop-marketing": "2026-12-26",
+  "referral-marketing": "2026-12-26"
  },
  "rewrite_batches": [
   {

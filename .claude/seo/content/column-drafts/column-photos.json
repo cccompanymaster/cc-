@@ -2,6 +2,8 @@
   "default": "consultation",
   "overrides": {
     "homepage-blog": "editorial",
+    "cosmetics-shop-marketing": "beauty",
+    "referral-marketing": "shop-marketing",
     "health-supplement-ad": "commerce",
     "secondhand-luxury-marketing": "commerce",
     "swim-school-marketing": "fitness",
