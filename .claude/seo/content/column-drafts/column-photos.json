@@ -2,6 +2,8 @@
   "default": "consultation",
   "overrides": {
     "homepage-blog": "editorial",
+    "tint-shop-marketing": "car-service",
+    "farm-direct-marketing": "commerce",
     "cosmetics-shop-marketing": "beauty",
     "referral-marketing": "shop-marketing",
     "health-supplement-ad": "commerce",

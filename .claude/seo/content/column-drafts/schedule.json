@@ -328,6 +328,14 @@
     "cosmetics-shop-marketing",
     "referral-marketing"
    ]
+  },
+  {
+   "date": "2026-12-27",
+   "slugs": [
+    "tint-shop-marketing",
+    "farm-direct-marketing",
+    "sns-giveaway-tax"
+   ]
   }
  ],
  "published": {
@@ -473,7 +481,10 @@
   "pet-cafe-marketing": "2026-12-25",
   "open-chat-marketing": "2026-12-26",
   "cosmetics-shop-marketing": "2026-12-26",
-  "referral-marketing": "2026-12-26"
+  "referral-marketing": "2026-12-26",
+  "tint-shop-marketing": "2026-12-27",
+  "farm-direct-marketing": "2026-12-27",
+  "sns-giveaway-tax": "2026-12-27"
  },
  "rewrite_batches": [
   {
