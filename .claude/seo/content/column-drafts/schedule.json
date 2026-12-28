@@ -336,6 +336,14 @@
     "farm-direct-marketing",
     "sns-giveaway-tax"
    ]
+  },
+  {
+   "date": "2026-12-28",
+   "slugs": [
+    "welfare-equipment-marketing",
+    "e-cigarette-shop-marketing",
+    "meta-ad-account-ban"
+   ]
   }
  ],
  "published": {
@@ -484,7 +492,10 @@
   "referral-marketing": "2026-12-26",
   "tint-shop-marketing": "2026-12-27",
   "farm-direct-marketing": "2026-12-27",
-  "sns-giveaway-tax": "2026-12-27"
+  "sns-giveaway-tax": "2026-12-27",
+  "welfare-equipment-marketing": "2026-12-28",
+  "e-cigarette-shop-marketing": "2026-12-28",
+  "meta-ad-account-ban": "2026-12-28"
  },
  "rewrite_batches": [
   {
