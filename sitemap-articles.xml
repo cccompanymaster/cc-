@@ -4,7 +4,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://noahgroup.co.kr/articles/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://noahgroup.co.kr/articles/"/>
@@ -222,7 +222,7 @@
   </url>
   <url>
     <loc>https://noahgroup.co.kr/articles/korea-market-entry-naver-seo.html</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://noahgroup.co.kr/articles/korea-market-entry-naver-seo.html"/>
@@ -278,7 +278,7 @@
   </url>
   <url>
     <loc>https://noahgroup.co.kr/articles/b2b-saas-marketing-korea.html</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://noahgroup.co.kr/articles/b2b-saas-marketing-korea.html"/>
@@ -312,7 +312,7 @@
   </url>
   <url>
     <loc>https://noahgroup.co.kr/articles/china-brand-korea-entry.html</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://noahgroup.co.kr/articles/china-brand-korea-entry.html"/>

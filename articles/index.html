@@ -120,6 +120,7 @@
           <button class="af" data-cat="db">DB·퍼포먼스 <span class="cnt" id="cntDb">0</span></button>
           <button class="af" data-cat="guide">가이드 <span class="cnt" id="cntGuide">0</span></button>
           <button class="af" data-cat="en">EN · Cross-border <span class="cnt" id="cntEn">0</span></button>
+          <button class="af" data-cat="zh" lang="zh-CN">ZH · 韩国营销 <span class="cnt" id="cntZh">0</span></button>
         </div>
       </div>
     </section>
@@ -553,6 +554,56 @@
             </div>
           </a>
 
+          <a href="china-brand-korea-entry.html" class="article-card" data-cat="zh" hreflang="zh-CN" lang="zh-CN" style="--delay: 0ms">
+            <div class="ac-thumb"><span class="ac-tag">ZH · 跨境进入</span><img class="library-thumb" src="/assets/column-photos/consultation-480.webp" width="480" height="270" loading="lazy" decoding="async" alt=""></div>
+            <div class="ac-body">
+              <div class="ac-meta"><span>Apr 26, 2026</span><span class="ac-dot"></span><span>14 分钟</span></div>
+              <h3>中国品牌进入韩国市场指南 2026 — Naver·KakaoTalk·韩国消费者全攻略</h3>
+              <p class="ac-excerpt">韩国市场基本盘、消费者沟通要点、5种进入结构、跨境合规、90天进入路线图。</p>
+              <span class="ac-read">阅读文章 <em>→</em></span>
+            </div>
+          </a>
+
+          <a href="naver-seo-chinese-sellers.html" class="article-card" data-cat="zh" hreflang="zh-CN" lang="zh-CN" style="--delay: 50ms">
+            <div class="ac-thumb"><span class="ac-tag">ZH · 搜索营销</span><img class="library-thumb" src="/assets/column-photos/analytics-480.webp" width="480" height="270" loading="lazy" decoding="async" alt=""></div>
+            <div class="ac-body">
+              <div class="ac-meta"><span>Apr 26, 2026</span><span class="ac-dot"></span><span>13 分钟</span></div>
+              <h3>韩国Naver SEO中文卖家实操指南 2026 — Smart Block·Cafe·Knowledge iN</h3>
+              <p class="ac-excerpt">Smart Block占位、Cafe 4周渗透法则、Knowledge iN专家答、90天执行表。</p>
+              <span class="ac-read">阅读文章 <em>→</em></span>
+            </div>
+          </a>
+
+          <a href="coupang-smartstore-china-cross-border.html" class="article-card" data-cat="zh" hreflang="zh-CN" lang="zh-CN" style="--delay: 100ms">
+            <div class="ac-thumb"><span class="ac-tag">ZH · 跨境电商</span><img class="library-thumb" src="/assets/column-photos/logistics-480.webp" width="480" height="270" loading="lazy" decoding="async" alt=""></div>
+            <div class="ac-body">
+              <div class="ac-meta"><span>Apr 26, 2026</span><span class="ac-dot"></span><span>13 分钟</span></div>
+              <h3>韩国Coupang·SmartStore跨境电商指南 2026 — 物流·结算·税务实操</h3>
+              <p class="ac-excerpt">4大平台对比、Coupang Global入驻、海关与VAT、汇率管理、90天进入路径。</p>
+              <span class="ac-read">阅读文章 <em>→</em></span>
+            </div>
+          </a>
+
+          <a href="korea-ad-compliance-chinese-sellers.html" class="article-card" data-cat="zh" hreflang="zh-CN" lang="zh-CN" style="--delay: 150ms">
+            <div class="ac-thumb"><span class="ac-tag">ZH · 合规</span><img class="library-thumb" src="/assets/column-photos/legal-480.webp" width="480" height="270" loading="lazy" decoding="async" alt=""></div>
+            <div class="ac-body">
+              <div class="ac-meta"><span>Apr 26, 2026</span><span class="ac-dot"></span><span>13 分钟</span></div>
+              <h3>韩国广告法合规指南 2026 — 中国卖家必读 KFTC·MFDS·医疗法</h3>
+              <p class="ac-excerpt">6大监管机构、KFTC 6条核心规则、MFDS化妆品认证、违规罚款实例、8步合规流程。</p>
+              <span class="ac-read">阅读文章 <em>→</em></span>
+            </div>
+          </a>
+
+          <a href="kakaotalk-xiaohongshu-bridge-marketing.html" class="article-card" data-cat="zh" hreflang="zh-CN" lang="zh-CN" style="--delay: 200ms">
+            <div class="ac-thumb"><span class="ac-tag">ZH · 跨平台营销</span><img class="library-thumb" src="/assets/column-photos/web-mobile-480.webp" width="480" height="270" loading="lazy" decoding="async" alt=""></div>
+            <div class="ac-body">
+              <div class="ac-meta"><span>Apr 26, 2026</span><span class="ac-dot"></span><span>13 分钟</span></div>
+              <h3>韩国KakaoTalk·小红书联动营销 2026 — 中韩双向流量打通指南</h3>
+              <p class="ac-excerpt">小红书韩国趋势利用、KakaoTalk Channel转化、双语创作者矩阵、跨平台KPI看板。</p>
+              <span class="ac-read">阅读文章 <em>→</em></span>
+            </div>
+          </a>
+
         </div>
       </div>
     </section>
@@ -603,7 +654,7 @@
       const grid = document.getElementById('articlesGrid');
       if (!grid) return;
       const cards = grid.querySelectorAll('.article-card');
-      const counts = { all: cards.length, lab: 0, cc: 0, db: 0, guide: 0, en: 0 };
+      const counts = { all: cards.length, lab: 0, cc: 0, db: 0, guide: 0, en: 0, zh: 0 };
       cards.forEach(c => { const cat = c.dataset.cat; if (counts[cat] !== undefined) counts[cat]++; });
       document.getElementById('cntAll').textContent = counts.all;
       document.getElementById('cntLab').textContent = counts.lab;
@@ -611,6 +662,7 @@
       document.getElementById('cntDb').textContent = counts.db;
       document.getElementById('cntGuide').textContent = counts.guide;
       document.getElementById('cntEn').textContent = counts.en;
+      document.getElementById('cntZh').textContent = counts.zh;
 
       document.querySelectorAll('.af').forEach(btn => {
         btn.addEventListener('click', () => {
