@@ -2,6 +2,8 @@
   "default": "consultation",
   "overrides": {
     "homepage-blog": "editorial",
+    "homemade-food-sales": "shop-marketing",
+    "product-info-notice": "commerce",
     "tint-shop-marketing": "car-service",
     "farm-direct-marketing": "commerce",
     "cosmetics-shop-marketing": "beauty",

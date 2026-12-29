@@ -344,6 +344,14 @@
     "e-cigarette-shop-marketing",
     "meta-ad-account-ban"
    ]
+  },
+  {
+   "date": "2026-12-29",
+   "slugs": [
+    "dance-academy-marketing",
+    "homemade-food-sales",
+    "product-info-notice"
+   ]
   }
  ],
  "published": {
@@ -495,7 +503,10 @@
   "sns-giveaway-tax": "2026-12-27",
   "welfare-equipment-marketing": "2026-12-28",
   "e-cigarette-shop-marketing": "2026-12-28",
-  "meta-ad-account-ban": "2026-12-28"
+  "meta-ad-account-ban": "2026-12-28",
+  "dance-academy-marketing": "2026-12-29",
+  "homemade-food-sales": "2026-12-29",
+  "product-info-notice": "2026-12-29"
  },
  "rewrite_batches": [
   {
