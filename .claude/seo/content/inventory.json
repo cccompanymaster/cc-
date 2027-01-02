@@ -2838,5 +2838,29 @@
 "pub": "2026-12-29",
 "mod": "2026-12-29",
 "faq": 3
+},
+{
+"url": "column/rental-sales-marketing.html",
+"title": "렌털 영업 마케팅 — 월 렌털료와 중도해지 비용 안내",
+"lang": "ko",
+"pub": "2027-01-02",
+"mod": "2027-01-02",
+"faq": 3
+},
+{
+"url": "column/purchase-agent-marketing.html",
+"title": "구매대행 마케팅 — 관부가세와 반품비를 적는 순서",
+"lang": "ko",
+"pub": "2027-01-02",
+"mod": "2027-01-02",
+"faq": 3
+},
+{
+"url": "column/blog-market.html",
+"title": "블로그마켓 — 주문받기 전 신고·결제·환불 점검",
+"lang": "ko",
+"pub": "2027-01-02",
+"mod": "2027-01-02",
+"faq": 3
 }
 ]

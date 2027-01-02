@@ -352,6 +352,14 @@
     "homemade-food-sales",
     "product-info-notice"
    ]
+  },
+  {
+   "date": "2027-01-02",
+   "slugs": [
+    "rental-sales-marketing",
+    "purchase-agent-marketing",
+    "blog-market"
+   ]
   }
  ],
  "published": {
@@ -506,7 +514,10 @@
   "meta-ad-account-ban": "2026-12-28",
   "dance-academy-marketing": "2026-12-29",
   "homemade-food-sales": "2026-12-29",
-  "product-info-notice": "2026-12-29"
+  "product-info-notice": "2026-12-29",
+  "rental-sales-marketing": "2027-01-02",
+  "purchase-agent-marketing": "2027-01-02",
+  "blog-market": "2027-01-02"
  },
  "rewrite_batches": [
   {
